@@ -1,6 +1,13 @@
 # LabelForge 项目状态
 
-更新：2026-12-15 11:45
+更新：2026-12-17 15:00
+
+## 2026-12-17 UI 汉化与桌面图标
+
+- `crates/label-ui/src/main.rs`：菜单、工具栏、状态栏、左右面板、属性编辑器、批量打印/导出/打印对话框、空状态和状态提示全部改为中文；协议 `auto` 显示为“自动”，图片适应模式和形状类型显示中文。
+- 新增 `assets/label-forge.png` / `assets/label-forge.ico`，窗口标题栏和桌面快捷方式使用自定义 LabelForge 图标。
+- 桌面快捷方式：`D:\本机文件\桌面\LabelForge.lnk`，目标 `F:\AI Work\LabelForge\target\release\label-studio.exe`，工作目录为项目根目录。
+- 验证：`cargo test -p label-ui` 20 passed；`cargo clippy -p label-ui --all-targets` 通过；release 构建通过，截图 `out/ui-zh-final.png`、`out/ui-zh-print2.png`、`out/ui-zh-batch2.png`。
 
 ## 2026-12-15 增量
 

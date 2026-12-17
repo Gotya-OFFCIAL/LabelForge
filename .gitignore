@@ -5,3 +5,4 @@
 *.tspl
 .omp-resume-note.txt
 crates/label-ui/out/
+!assets/label-forge.png

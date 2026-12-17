@@ -2367,7 +2367,7 @@ fn dialog_header(ui: &mut egui::Ui, icon: Icon, title: &str, support: Option<&st
                 Icon::Close,
                 TOKENS.surface_container_high,
                 false,
-                "Close  (Esc)",
+                "关闭  (Esc)",
             )
             .clicked()
             {
@@ -2640,44 +2640,38 @@ enum StatusKind {
 /// Semantic class of a status-bar message.
 fn status_kind(status: &str) -> StatusKind {
     let text = status.to_ascii_lowercase();
-    if ["failed", "error", "cannot", "rejected", "unavailable"]
+    if ["失败", "错误", "无法", "拒绝", "不可用"]
         .iter()
         .any(|word| text.contains(word))
     {
         StatusKind::Error
-    } else if text.starts_with("recovered") {
+    } else if text.starts_with("已恢复") {
         StatusKind::Success
-    } else if [
-        "autosave",
-        "locked",
-        "no printer",
-        "needs at least",
-        "select at least",
-        "select one or more",
-    ]
-    .iter()
-    .any(|word| text.contains(word))
+    } else if ["自动保存", "已锁定", "未选择打印机", "至少", "请选择"]
+        .iter()
+        .any(|word| text.contains(word))
     {
         StatusKind::Warning
     } else if [
-        "saved",
-        "opened",
-        "imported",
-        "exported",
-        "sent",
-        "printed",
-        "loaded",
-        "applied",
-        "inserted",
-        "grouped",
-        "ungrouped",
-        "aligned",
-        "distributed",
-        "reordered",
-        "deleted",
-        "resized",
-        "element added",
-        "master cleared",
+        "已保存",
+        "已打开",
+        "已导入",
+        "已导出",
+        "已发送",
+        "已打印",
+        "已加载",
+        "已应用",
+        "已插入",
+        "已组合",
+        "已取消组合",
+        "已对齐",
+        "已分布",
+        "已重排",
+        "已删除",
+        "已调整大小",
+        "已添加元素",
+        "已清除母版",
+        "已恢复",
     ]
     .iter()
     .any(|prefix| text.starts_with(prefix))
@@ -2717,14 +2711,14 @@ fn toastable(status: &str) -> bool {
     }
     let text = status.to_ascii_lowercase();
     [
-        "saved",
-        "opened",
-        "imported",
-        "exported",
-        "sent",
-        "printed",
-        "loaded",
-        "recovered",
+        "已保存",
+        "已打开",
+        "已导入",
+        "已导出",
+        "已发送",
+        "已打印",
+        "已加载",
+        "已恢复",
     ]
     .iter()
     .any(|prefix| text.starts_with(prefix))
@@ -2813,7 +2807,7 @@ fn show_toast(
         TOKENS.on_surface,
     );
     ui.interact(rect, ui.scope_id().with("toast"), egui::Sense::click())
-        .on_hover_text("Click to dismiss")
+        .on_hover_text("点击关闭")
         .clicked()
 }
 
@@ -2851,10 +2845,10 @@ impl LeftTab {
 
     fn title(self) -> &'static str {
         match self {
-            LeftTab::Objects => "Objects",
-            LeftTab::Library => "Library",
-            LeftTab::Templates => "Templates",
-            LeftTab::Products => "Products",
+            LeftTab::Objects => "对象",
+            LeftTab::Library => "库",
+            LeftTab::Templates => "模板",
+            LeftTab::Products => "产品",
         }
     }
 
@@ -3079,6 +3073,12 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1400.0, 900.0])
             .with_min_inner_size([1280.0, 720.0])
+            .with_icon(
+                eframe::icon_data::from_png_bytes(include_bytes!(
+                    "../../../assets/label-forge.png"
+                ))
+                .unwrap_or_default(),
+            )
             .with_transparent(glass.os_backdrop(glass_mode)),
         ..Default::default()
     };
@@ -3153,22 +3153,22 @@ impl ExportFormat {
 
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            ExportFormat::Png => ("PNG image", &["png"]),
+            ExportFormat::Png => ("PNG 图片", &["png"]),
             ExportFormat::Pdf => ("PDF", &["pdf"]),
-            ExportFormat::Zpl => ("ZPL job", &["zpl"]),
-            ExportFormat::Epl => ("EPL2 job", &["epl"]),
-            ExportFormat::Cpcl => ("CPCL job", &["cpcl"]),
-            ExportFormat::Ipl => ("IPL job", &["ipl"]),
-            ExportFormat::Dpl => ("DPL job", &["dpl"]),
+            ExportFormat::Zpl => ("ZPL 作业", &["zpl"]),
+            ExportFormat::Epl => ("EPL2 作业", &["epl"]),
+            ExportFormat::Cpcl => ("CPCL 作业", &["cpcl"]),
+            ExportFormat::Ipl => ("IPL 作业", &["ipl"]),
+            ExportFormat::Dpl => ("DPL 作业", &["dpl"]),
         }
     }
 
     /// What the format is for, shown next to its name.
     fn caption(self) -> &'static str {
         match self {
-            ExportFormat::Png => "Raster image",
-            ExportFormat::Pdf => "Print-ready document",
-            _ => "Printer command language",
+            ExportFormat::Png => "位图图像",
+            ExportFormat::Pdf => "打印文档",
+            _ => "打印机指令语言",
         }
     }
 
@@ -3480,7 +3480,7 @@ impl LabelApp {
             tool: Tool::Select,
             dirty: true,
             error: None,
-            status: "Ready".to_string(),
+            status: "就绪".to_string(),
             undo: Vec::new(),
             redo: Vec::new(),
             in_history: false,
@@ -3516,7 +3516,7 @@ impl LabelApp {
         };
         app.rebuild(ctx);
         if std::path::Path::new("out/autosave.json").exists() {
-            app.status = "Autosave available: File → Recover autosave".to_string();
+            app.status = "有可用的自动保存：文件 → 恢复自动保存".to_string();
         }
         if let Ok(status) = std::env::var("LABELFORGE_DEBUG_STATUS") {
             app.status = status;
@@ -3544,28 +3544,28 @@ impl LabelApp {
     fn draw_toolbar_group(&mut self, ui: &mut egui::Ui, group: ToolbarGroup) {
         match group {
             ToolbarGroup::File => {
-                toolbar_group(ui, "FILE", |ui| {
-                    if chrome_button(ui, "Open")
-                        .on_hover_text("Open a label  (Ctrl+O)")
+                toolbar_group(ui, "文件", |ui| {
+                    if chrome_button(ui, "打开")
+                        .on_hover_text("打开标签  (Ctrl+O)")
                         .clicked()
                     {
                         self.open_file();
                     }
-                    if chrome_button(ui, "Save")
-                        .on_hover_text("Save the label  (Ctrl+S)")
+                    if chrome_button(ui, "保存")
+                        .on_hover_text("保存标签  (Ctrl+S)")
                         .clicked()
                     {
                         self.save();
                     }
                     group_divider(ui);
                     if chrome_button(ui, "PNG")
-                        .on_hover_text("Export the label as PNG")
+                        .on_hover_text("将标签导出为 PNG")
                         .clicked()
                     {
                         self.export_format(ExportFormat::Png, 203.0);
                     }
                     if chrome_button(ui, "PDF")
-                        .on_hover_text("Export the label as PDF")
+                        .on_hover_text("将标签导出为 PDF")
                         .clicked()
                     {
                         self.export_format(ExportFormat::Pdf, 300.0);
@@ -3573,9 +3573,9 @@ impl LabelApp {
                 });
             }
             ToolbarGroup::Tools => {
-                toolbar_group(ui, "TOOLS", |ui| {
-                    if m3_tool_button(ui, "Select", matches!(self.tool, Tool::Select))
-                        .on_hover_text("Select, move and resize objects")
+                toolbar_group(ui, "工具", |ui| {
+                    if m3_tool_button(ui, "选择", matches!(self.tool, Tool::Select))
+                        .on_hover_text("选择、移动和调整对象大小")
                         .clicked()
                     {
                         self.tool = Tool::Select;
@@ -3583,13 +3583,13 @@ impl LabelApp {
                 });
             }
             ToolbarGroup::Insert => {
-                toolbar_group(ui, "INSERT", |ui| {
+                toolbar_group(ui, "插入", |ui| {
                     for (label, hint, tool) in [
-                        ("+ Text", "Insert a text object", Tool::Text),
-                        ("+ Barcode", "Insert a barcode object", Tool::Barcode),
-                        ("+ QR", "Insert a QR code object", Tool::Qr),
-                        ("+ Shape", "Insert a shape object", Tool::Shape),
-                        ("+ Table", "Insert a table object", Tool::Table),
+                        ("+ 文本", "插入文本对象", Tool::Text),
+                        ("+ 条码", "插入条码对象", Tool::Barcode),
+                        ("+ 二维码", "插入二维码对象", Tool::Qr),
+                        ("+ 形状", "插入形状对象", Tool::Shape),
+                        ("+ 表格", "插入表格对象", Tool::Table),
                     ] {
                         if chrome_button(ui, label).on_hover_text(hint).clicked() {
                             self.add_element(tool);
@@ -3598,20 +3598,18 @@ impl LabelApp {
                 });
             }
             ToolbarGroup::Canvas => {
-                toolbar_group(ui, "CANVAS", |ui| {
-                    if chrome_button(ui, "Fit")
-                        .on_hover_text(
-                            "Fit the label to the canvas; the label follows the window size",
-                        )
+                toolbar_group(ui, "画布", |ui| {
+                    if chrome_button(ui, "适应")
+                        .on_hover_text("适应标签到画布；标签会跟随窗口大小")
                         .clicked()
                     {
                         self.zoom_mode = ZoomMode::Fit;
                         self.fit_viewport = egui::Vec2::ZERO;
                     }
-                    m3_checkbox(ui, &mut self.snap, "Snap")
-                        .on_hover_text("Snap to the grid, the page and other objects");
+                    m3_checkbox(ui, &mut self.snap, "吸附")
+                        .on_hover_text("吸附到网格、页面和其他对象");
                     ui.label(
-                        egui::RichText::new("Grid")
+                        egui::RichText::new("网格")
                             .size(TOKENS.body_medium)
                             .color(TOKENS.on_surface_variant),
                     );
@@ -3622,27 +3620,27 @@ impl LabelApp {
                                 .range(0.1..=20.0)
                                 .suffix(" mm"),
                         )
-                        .on_hover_text("Grid size");
+                        .on_hover_text("网格大小");
                     focus_ring(ui, &grid, TOKENS.radius_xs);
-                    m3_checkbox(ui, &mut self.show_grid, "Show grid")
-                        .on_hover_text("Show the grid behind the objects");
-                    m3_checkbox(ui, &mut self.show_rulers, "Rulers")
-                        .on_hover_text("Show rulers pinned to the canvas edges");
+                    m3_checkbox(ui, &mut self.show_grid, "显示网格")
+                        .on_hover_text("在对象后面显示网格");
+                    m3_checkbox(ui, &mut self.show_rulers, "标尺")
+                        .on_hover_text("在画布边缘显示标尺");
                 });
             }
             ToolbarGroup::History => {
-                toolbar_group(ui, "HISTORY", |ui| {
+                toolbar_group(ui, "历史", |ui| {
                     ui.add_enabled_ui(!self.undo.is_empty(), |ui| {
-                        if chrome_button(ui, "Undo")
-                            .on_hover_text("Undo  (Ctrl+Z)")
+                        if chrome_button(ui, "撤销")
+                            .on_hover_text("撤销  (Ctrl+Z)")
                             .clicked()
                         {
                             self.undo();
                         }
                     });
                     ui.add_enabled_ui(!self.redo.is_empty(), |ui| {
-                        if chrome_button(ui, "Redo")
-                            .on_hover_text("Redo  (Ctrl+Y)")
+                        if chrome_button(ui, "重做")
+                            .on_hover_text("重做  (Ctrl+Y)")
                             .clicked()
                         {
                             self.redo();
@@ -3651,16 +3649,16 @@ impl LabelApp {
                 });
             }
             ToolbarGroup::Print => {
-                toolbar_group(ui, "PRINT", |ui| {
-                    if chrome_filled_button(ui, "Print", 84.0)
-                        .on_hover_text("Print the label…  (Ctrl+P)")
+                toolbar_group(ui, "打印", |ui| {
+                    if chrome_filled_button(ui, "打印", 84.0)
+                        .on_hover_text("打印标签…  (Ctrl+P)")
                         .clicked()
                     {
                         self.print.open = true;
                         self.print.status.clear();
                     }
-                    if chrome_tonal_button(ui, "Batch…")
-                        .on_hover_text("Batch print from a record table")
+                    if chrome_tonal_button(ui, "批量…")
+                        .on_hover_text("从记录表批量打印")
                         .clicked()
                     {
                         self.batch.open = true;
@@ -3668,13 +3666,13 @@ impl LabelApp {
                     egui::ComboBox::from_id_salt("protocol-select")
                         .width(96.0)
                         .height(TOKENS.control_height)
-                        .selected_text(self.print_protocol.as_str())
+                        .selected_text(protocol_label(&self.print_protocol))
                         .show_ui(ui, |ui| {
                             for protocol in ["auto", "tspl", "zpl", "epl", "cpcl", "ipl", "dpl"] {
                                 ui.selectable_value(
                                     &mut self.print_protocol,
                                     protocol.to_string(),
-                                    protocol,
+                                    protocol_label(protocol),
                                 );
                             }
                         });
@@ -3683,7 +3681,7 @@ impl LabelApp {
                     egui::ComboBox::from_id_salt("printer-select")
                         .width(190.0)
                         .height(TOKENS.control_height)
-                        .selected_text(self.printer.as_deref().unwrap_or("(no printer)"))
+                        .selected_text(self.printer.as_deref().unwrap_or("（未选择打印机）"))
                         .show_ui(ui, |ui| {
                             for name in printers {
                                 ui.selectable_value(&mut self.printer, Some(name.clone()), name);
@@ -3800,7 +3798,7 @@ impl LabelApp {
 
     fn set_master_dialog(&mut self) {
         if let Some(path) = FileDialog::new()
-            .add_filter("Label JSON", &["json", "lbl"])
+            .add_filter("标签 JSON", &["json", "lbl"])
             .pick_file()
         {
             match Document::load(&path) {
@@ -3809,11 +3807,11 @@ impl LabelApp {
                         self.master = Some(master);
                         self.master_path = Some(path.to_string_lossy().into_owned());
                         self.dirty = true;
-                        self.status = format!("Master page {}", path.display());
+                        self.status = format!("母版页 {}", path.display());
                     }
-                    Err(err) => self.status = format!("Master page rejected: {err}"),
+                    Err(err) => self.status = format!("母版页被拒绝：{err}"),
                 },
-                Err(err) => self.status = format!("Master load failed: {err}"),
+                Err(err) => self.status = format!("母版加载失败：{err}"),
             }
         }
     }
@@ -3881,14 +3879,14 @@ impl LabelApp {
     /// Type name shown for an object in the layer list.
     fn element_kind(element: &Element) -> &'static str {
         match element {
-            Element::Text(_) => "Text",
-            Element::Shape(_) => "Shape",
-            Element::Line(_) => "Line",
-            Element::Barcode(_) => "Barcode",
-            Element::Qr(_) => "QR",
-            Element::Image(_) => "Image",
-            Element::Path(_) => "Path",
-            Element::Table(_) => "Table",
+            Element::Text(_) => "文本",
+            Element::Shape(_) => "形状",
+            Element::Line(_) => "线条",
+            Element::Barcode(_) => "条码",
+            Element::Qr(_) => "二维码",
+            Element::Image(_) => "图片",
+            Element::Path(_) => "路径",
+            Element::Table(_) => "表格",
         }
     }
 
@@ -3931,7 +3929,7 @@ impl LabelApp {
             return;
         }
         if self.doc.elements[index].base().locked {
-            self.status = "Object is locked".to_string();
+            self.status = "对象已锁定".to_string();
             return;
         }
         self.selected = Self::group_members(&self.doc, index);
@@ -4048,70 +4046,62 @@ impl LabelApp {
             ui,
             TOKENS.surface_container_high,
             Icon::Objects,
-            "Arrange",
+            "排列",
             HeaderSlot::count(self.selected.len()),
         );
         ui.horizontal(|ui| {
-            if panel_tonal_button(ui, "Group")
-                .on_hover_text("Group the selected objects  (Ctrl+G)")
+            if panel_tonal_button(ui, "组合")
+                .on_hover_text("组合所选对象  (Ctrl+G)")
                 .clicked()
             {
                 self.group_selection();
             }
-            if panel_tonal_button(ui, "Ungroup")
-                .on_hover_text("Ungroup the selected objects  (Ctrl+Shift+G)")
+            if panel_tonal_button(ui, "取消组合")
+                .on_hover_text("取消组合所选对象  (Ctrl+Shift+G)")
                 .clicked()
             {
                 self.ungroup_selection();
             }
         });
-        prop_block(ui, "Align", |ui| {
+        prop_block(ui, "对齐", |ui| {
             for (icon, hint, mode) in [
-                (Icon::AlignLeft, "Align left", AlignMode::Left),
-                (
-                    Icon::AlignCenterH,
-                    "Align horizontal center",
-                    AlignMode::CenterH,
-                ),
-                (Icon::AlignRight, "Align right", AlignMode::Right),
-                (Icon::AlignTop, "Align top", AlignMode::Top),
-                (
-                    Icon::AlignMiddleV,
-                    "Align vertical middle",
-                    AlignMode::MiddleV,
-                ),
-                (Icon::AlignBottom, "Align bottom", AlignMode::Bottom),
+                (Icon::AlignLeft, "左对齐", AlignMode::Left),
+                (Icon::AlignCenterH, "水平居中", AlignMode::CenterH),
+                (Icon::AlignRight, "右对齐", AlignMode::Right),
+                (Icon::AlignTop, "顶端对齐", AlignMode::Top),
+                (Icon::AlignMiddleV, "垂直居中", AlignMode::MiddleV),
+                (Icon::AlignBottom, "底端对齐", AlignMode::Bottom),
             ] {
                 if m3_icon_chip(ui, icon, false, hint).clicked() {
                     self.align_selection(mode);
                 }
             }
         });
-        prop_block(ui, "Distribute", |ui| {
-            if m3_icon_chip(ui, Icon::DistributeH, false, "Equal horizontal spacing").clicked() {
+        prop_block(ui, "分布", |ui| {
+            if m3_icon_chip(ui, Icon::DistributeH, false, "水平等距").clicked() {
                 self.distribute_selection(true);
             }
-            if m3_icon_chip(ui, Icon::DistributeV, false, "Equal vertical spacing").clicked() {
+            if m3_icon_chip(ui, Icon::DistributeV, false, "垂直等距").clicked() {
                 self.distribute_selection(false);
             }
         });
-        prop_block(ui, "Order", |ui| {
+        prop_block(ui, "顺序", |ui| {
             for (label, hint, order) in [
-                ("Front", "Bring to front", Order::Front),
-                ("Back", "Send to back", Order::Back),
-                ("Up", "Bring forward", Order::Up),
-                ("Down", "Send backward", Order::Down),
+                ("置顶", "移到最前面", Order::Front),
+                ("置底", "移到最后面", Order::Back),
+                ("上移", "向前移动", Order::Up),
+                ("下移", "向后移动", Order::Down),
             ] {
                 if m3_chip(ui, label, false).on_hover_text(hint).clicked() {
                     self.reorder_selection(order);
                 }
             }
         });
-        prop_block(ui, "Flip", |ui| {
-            if m3_icon_chip(ui, Icon::FlipH, false, "Flip horizontally").clicked() {
+        prop_block(ui, "翻转", |ui| {
+            if m3_icon_chip(ui, Icon::FlipH, false, "水平翻转").clicked() {
                 self.flip_selection(true);
             }
-            if m3_icon_chip(ui, Icon::FlipV, false, "Flip vertically").clicked() {
+            if m3_icon_chip(ui, Icon::FlipV, false, "垂直翻转").clicked() {
                 self.flip_selection(false);
             }
         });
@@ -4135,13 +4125,13 @@ impl LabelApp {
             }
         }
         self.dirty = true;
-        self.status = format!("Aligned {} object(s)", self.selected.len());
+        self.status = format!("已对齐 {} 个对象", self.selected.len());
     }
 
     fn distribute_selection(&mut self, horizontal: bool) {
         let moving = self.movable_selection();
         if moving.len() < 3 {
-            self.status = "Distribute needs at least 3 unlocked objects".to_string();
+            self.status = "分布需要至少 3 个未锁定对象".to_string();
             return;
         }
         let mut centers: Vec<(usize, f64)> = moving
@@ -4173,16 +4163,16 @@ impl LabelApp {
         }
         self.dirty = true;
         self.status = if horizontal {
-            "Distributed horizontally"
+            "已水平分布"
         } else {
-            "Distributed vertically"
+            "已垂直分布"
         }
         .to_string();
     }
 
     fn group_selection(&mut self) {
         if self.selected.len() < 2 {
-            self.status = "Select at least 2 objects to group".to_string();
+            self.status = "请至少选择 2 个对象进行组合".to_string();
             return;
         }
         let id = format!("grp-{}", self.next_group);
@@ -4193,7 +4183,7 @@ impl LabelApp {
             }
         }
         self.dirty = true;
-        self.status = format!("Grouped {} object(s) as {id}", self.selected.len());
+        self.status = format!("已组合 {} 个对象为 {id}", self.selected.len());
     }
 
     fn ungroup_selection(&mut self) {
@@ -4207,7 +4197,7 @@ impl LabelApp {
             }
         }
         self.dirty = changed > 0;
-        self.status = format!("Ungrouped {changed} object(s)");
+        self.status = format!("已取消组合 {changed} 个对象");
     }
 
     fn reorder_selection(&mut self, order: Order) {
@@ -4247,7 +4237,7 @@ impl LabelApp {
             .collect();
         self.doc.elements = items.into_iter().map(|(element, _)| element).collect();
         self.dirty = true;
-        self.status = "Reordered objects".to_string();
+        self.status = "已重排对象".to_string();
     }
 
     fn delete_selection(&mut self) {
@@ -4263,7 +4253,7 @@ impl LabelApp {
                 self.doc.elements.remove(index);
             }
         }
-        self.status = format!("Deleted {count} element(s)");
+        self.status = format!("已删除 {count} 个元素");
         self.selected.clear();
         self.dirty = true;
     }
@@ -4378,7 +4368,7 @@ impl LabelApp {
             }
         }
         self.dirty = true;
-        self.status = "Resized".to_string();
+        self.status = "已调整大小".to_string();
     }
 
     fn flip_selection(&mut self, horizontal: bool) {
@@ -4396,9 +4386,9 @@ impl LabelApp {
         }
         self.dirty = true;
         self.status = if horizontal {
-            "Flipped horizontally"
+            "已水平翻转"
         } else {
-            "Flipped vertically"
+            "已垂直翻转"
         }
         .to_string();
     }
@@ -4471,28 +4461,24 @@ impl LabelApp {
                 base: self.default_base(70.0, 35.0),
                 columns: vec![
                     TableColumn {
-                        title: "Item".to_string(),
+                        title: "项目".to_string(),
                         width: 30.0,
                         field: String::new(),
                     },
                     TableColumn {
-                        title: "Qty".to_string(),
+                        title: "数量".to_string(),
                         width: 15.0,
                         field: String::new(),
                     },
                     TableColumn {
-                        title: "Price".to_string(),
+                        title: "单价".to_string(),
                         width: 25.0,
                         field: String::new(),
                     },
                 ],
                 rows: vec![
-                    vec![
-                        "Product A".to_string(),
-                        "2".to_string(),
-                        "12.50".to_string(),
-                    ],
-                    vec!["Product B".to_string(), "1".to_string(), "8.00".to_string()],
+                    vec!["产品 A".to_string(), "2".to_string(), "12.50".to_string()],
+                    vec!["产品 B".to_string(), "1".to_string(), "8.00".to_string()],
                 ],
                 font: "Microsoft YaHei".to_string(),
                 size: 9.0,
@@ -4509,19 +4495,19 @@ impl LabelApp {
         self.doc.elements.push(element);
         self.selected = vec![self.doc.elements.len() - 1];
         self.dirty = true;
-        self.status = "Element added".to_string();
+        self.status = "已添加元素".to_string();
     }
 
     fn save(&mut self) {
         match self.doc.save(&self.path) {
-            Ok(()) => self.status = format!("Saved {}", self.path),
-            Err(err) => self.status = format!("Save failed: {err}"),
+            Ok(()) => self.status = format!("已保存 {}", self.path),
+            Err(err) => self.status = format!("保存失败：{err}"),
         }
     }
 
     fn import_btw(&mut self, objects: bool) {
         let Some(path) = FileDialog::new()
-            .add_filter("BarTender label", &["btw"])
+            .add_filter("BarTender 标签", &["btw"])
             .pick_file()
         else {
             return;
@@ -4530,7 +4516,7 @@ impl LabelApp {
             let name = path
                 .file_stem()
                 .and_then(|value| value.to_str())
-                .unwrap_or("Imported BTW");
+                .unwrap_or("导入的 BTW");
             if objects {
                 btw.to_document_objects(name, None, 203.0)
             } else {
@@ -4550,24 +4536,21 @@ impl LabelApp {
                 self.dirty = true;
                 self.status = if objects {
                     format!(
-                        "Imported {} editable object(s) from {}; Save As to keep it",
+                        "已从 {} 导入 {} 个可编辑对象；使用“另存为”保留",
                         self.doc.elements.len(),
                         path.display()
                     )
                 } else {
-                    format!(
-                        "Imported flat preview from {}; Save As to keep it",
-                        path.display()
-                    )
+                    format!("已从 {} 导入扁平预览；使用“另存为”保留", path.display())
                 };
             }
-            Err(err) => self.status = format!("BTW import failed: {err}"),
+            Err(err) => self.status = format!("BTW 导入失败：{err}"),
         }
     }
 
     fn open_file(&mut self) {
         if let Some(path) = FileDialog::new()
-            .add_filter("Label JSON", &["json", "lbl"])
+            .add_filter("标签 JSON", &["json", "lbl"])
             .pick_file()
         {
             match Document::load(&path) {
@@ -4580,9 +4563,9 @@ impl LabelApp {
                     self.master = None;
                     self.master_path = None;
                     self.dirty = true;
-                    self.status = format!("Opened {}", path.display());
+                    self.status = format!("已打开 {}", path.display());
                 }
-                Err(err) => self.status = format!("Open failed: {err}"),
+                Err(err) => self.status = format!("打开失败：{err}"),
             }
         }
     }
@@ -4594,16 +4577,16 @@ impl LabelApp {
             .unwrap_or("label.json")
             .to_string();
         if let Some(path) = FileDialog::new()
-            .add_filter("Label JSON", &["json", "lbl"])
+            .add_filter("标签 JSON", &["json", "lbl"])
             .set_file_name(&name)
             .save_file()
         {
             match self.doc.save(&path) {
                 Ok(()) => {
                     self.path = path.to_string_lossy().into_owned();
-                    self.status = format!("Saved {}", path.display());
+                    self.status = format!("已保存 {}", path.display());
                 }
-                Err(err) => self.status = format!("Save failed: {err}"),
+                Err(err) => self.status = format!("保存失败：{err}"),
             }
         }
     }
@@ -4625,9 +4608,9 @@ impl LabelApp {
                 self.marquee = None;
                 self.resize = None;
                 self.dirty = true;
-                self.status = "Recovered out/autosave.json".to_string();
+                self.status = "已恢复 out/autosave.json".to_string();
             }
-            Err(err) => self.status = format!("Autosave load failed: {err}"),
+            Err(err) => self.status = format!("自动保存加载失败：{err}"),
         }
     }
 
@@ -4657,7 +4640,7 @@ impl LabelApp {
 
     fn load_products_csv(&mut self) {
         if let Some(path) = FileDialog::new()
-            .add_filter("Product CSV", &["csv"])
+            .add_filter("产品 CSV", &["csv"])
             .pick_file()
         {
             match read_product_csv(&path) {
@@ -4665,9 +4648,9 @@ impl LabelApp {
                     let count = rows.len();
                     self.product_headers = headers;
                     self.products = rows;
-                    self.status = format!("Loaded {count} product(s) from {}", path.display());
+                    self.status = format!("已从 {} 加载 {count} 个产品", path.display());
                 }
-                None => self.status = format!("Product load failed: {}", path.display()),
+                None => self.status = format!("产品加载失败：{}", path.display()),
             }
         }
     }
@@ -4693,7 +4676,7 @@ impl LabelApp {
             .cloned()
             .unwrap_or_default();
         if value.is_empty() {
-            format!("Row {}", index + 1)
+            format!("第 {} 行", index + 1)
         } else {
             value
         }
@@ -4734,21 +4717,21 @@ impl LabelApp {
             }
         }
         self.dirty = true;
-        self.status = format!("Applied product {name}");
+        self.status = format!("已应用产品 {name}");
     }
 
     fn save_template(&mut self) {
         let Some(store) = &self.template_store else {
-            self.status = "Template store unavailable".to_string();
+            self.status = "模板库不可用".to_string();
             return;
         };
         let name = format!("{} 模板", self.doc.name);
         match store.save_label(&self.doc, Some(&name)) {
             Ok(entry) => {
-                self.status = format!("Saved template {}", entry.name);
+                self.status = format!("已保存模板 {}", entry.name);
                 self.refresh_templates();
             }
-            Err(err) => self.status = format!("Template save failed: {err}"),
+            Err(err) => self.status = format!("模板保存失败：{err}"),
         }
     }
 
@@ -4759,7 +4742,7 @@ impl LabelApp {
         let template = match Document::load(&entry.path) {
             Ok(doc) => doc,
             Err(err) => {
-                self.status = format!("Template load failed: {err}");
+                self.status = format!("模板加载失败：{err}");
                 return;
             }
         };
@@ -4787,12 +4770,12 @@ impl LabelApp {
         }
         self.selected = (first..self.doc.elements.len()).collect();
         self.dirty = true;
-        self.status = format!("Inserted template {} ({added} objects)", entry.name);
+        self.status = format!("已插入模板 {}（{added} 个对象）", entry.name);
     }
 
     fn save_component(&mut self) {
         if self.selected.is_empty() {
-            self.status = "Select one or more objects to save as a component".to_string();
+            self.status = "请选择一个或多个对象以保存为组件".to_string();
             return;
         }
         let elements: Vec<Element> = self
@@ -4801,19 +4784,16 @@ impl LabelApp {
             .filter_map(|index| self.doc.elements.get(*index).cloned())
             .collect();
         let Some(store) = self.component_store.as_ref() else {
-            self.status = "Component store unavailable".to_string();
+            self.status = "组件库不可用".to_string();
             return;
         };
-        let name = format!("Component {}", self.components.len() + 1);
+        let name = format!("组件 {}", self.components.len() + 1);
         match store.save_component(&name, &elements) {
             Ok(entry) => {
                 self.refresh_components();
-                self.status = format!(
-                    "Saved component {} ({} objects)",
-                    entry.name, entry.elements
-                );
+                self.status = format!("已保存组件 {}（{} 个对象）", entry.name, entry.elements);
             }
-            Err(err) => self.status = format!("Component save failed: {err}"),
+            Err(err) => self.status = format!("组件保存失败：{err}"),
         }
     }
 
@@ -4822,13 +4802,13 @@ impl LabelApp {
             return;
         };
         let Some(store) = self.component_store.as_ref() else {
-            self.status = "Component store unavailable".to_string();
+            self.status = "组件库不可用".to_string();
             return;
         };
         let elements = match store.load_component(&entry.uid) {
             Ok(elements) => elements,
             Err(err) => {
-                self.status = format!("Component load failed: {err}");
+                self.status = format!("组件加载失败：{err}");
                 return;
             }
         };
@@ -4858,20 +4838,20 @@ impl LabelApp {
         }
         self.selected = (first..self.doc.elements.len()).collect();
         self.dirty = true;
-        self.status = format!("Inserted component {} ({added} objects)", entry.name);
+        self.status = format!("已插入组件 {}（{added} 个对象）", entry.name);
     }
 
     fn save_to_library(&mut self) {
         let Some(store) = &self.store else {
-            self.status = "Library unavailable".to_string();
+            self.status = "标签库不可用".to_string();
             return;
         };
         match store.save_label(&self.doc, None) {
             Ok(entry) => {
-                self.status = format!("Saved {} to library", entry.name);
+                self.status = format!("已保存 {} 到标签库", entry.name);
                 self.refresh_library();
             }
-            Err(err) => self.status = format!("Library save failed: {err}"),
+            Err(err) => self.status = format!("标签库保存失败：{err}"),
         }
     }
 
@@ -4889,9 +4869,9 @@ impl LabelApp {
                 self.master = None;
                 self.master_path = None;
                 self.dirty = true;
-                self.status = format!("Loaded {} from library", entry.name);
+                self.status = format!("已从标签库加载 {}", entry.name);
             }
-            Err(err) => self.status = format!("Library load failed: {err}"),
+            Err(err) => self.status = format!("标签库加载失败：{err}"),
         }
     }
 
@@ -4923,8 +4903,8 @@ impl LabelApp {
             }
         };
         self.status = match written {
-            Ok(()) => format!("Exported {}", path.display()),
-            Err(err) => format!("{} export failed: {err}", format.name()),
+            Ok(()) => format!("已导出 {}", path.display()),
+            Err(err) => format!("{} 导出失败：{err}", format.name()),
         };
     }
 
@@ -4932,19 +4912,19 @@ impl LabelApp {
     /// status line on success and the reason on failure.
     fn print_label(&mut self, copies: u32) -> Result<String, String> {
         let Some(printer) = self.printer.clone().or_else(default_printer) else {
-            return Err("No printer selected".to_string());
+            return Err("未选择打印机".to_string());
         };
         let protocol = detect_protocol(&self.print_protocol, &printer);
         let doc = self.effective_doc();
         match render_batch_protocol(&doc, protocol, copies.max(1)) {
             Ok(bytes) => match send_raw(&printer, &bytes, &doc.name) {
                 Ok(n) => Ok(format!(
-                    "Sent {n} bytes {} to {printer}",
+                    "已发送 {n} 字节 {} 到 {printer}",
                     protocol.to_ascii_uppercase()
                 )),
-                Err(err) => Err(format!("Print failed: {err}")),
+                Err(err) => Err(format!("打印失败：{err}")),
             },
-            Err(err) => Err(format!("Label job render failed: {err}")),
+            Err(err) => Err(format!("标签作业渲染失败：{err}")),
         }
     }
 
@@ -4978,224 +4958,236 @@ impl LabelApp {
             // 14px the level 3 shadow reaches out to.
             .min_size([574.0, 434.0])
             .max_size([900.0, max_height])
-
-
             .frame(dialog_frame(opacity))
             .show(ctx, |ui| {
-            paint_dialog_glass(ui);
-            ui.spacing_mut().item_spacing = egui::vec2(TOKENS.group_gap, TOKENS.group_gap);
-            input_visuals(ui);
-            if dialog_header(
-                ui,
-                Icon::Printer,
-                "Batch print",
-                Some("One label per record, printed in table order."),
-            ) {
-                open = false;
-            }
-            egui::ScrollArea::vertical()
-                .id_salt("batch-body")
-                .max_height((max_height - 200.0).max(200.0))
-                .auto_shrink([false, true])
-                .show(ui, |ui| {
-                    prop_title(ui, "Source");
-                    ui.label(
-                        egui::RichText::new(batch.path.as_deref().unwrap_or("(no file loaded)"))
-                            .size(TOKENS.body_medium)
-                            .color(if batch.path.is_some() {
-                                TOKENS.on_surface
-                            } else {
-                                TOKENS.on_surface_variant
-                            }),
-                    );
-                    ui.horizontal(|ui| {
-                        if dialog_tonal_button(ui, "Choose CSV/XLSX…").clicked() {
-                            choose_clicked = true;
-                        }
-                        if dialog_tonal_button(ui, "Use loaded products").clicked() {
-                            use_products_clicked = true;
-                        }
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if dialog_button(ui, "Clear").clicked() {
-                                clear = true;
-                            }
-                            if dialog_button(ui, "Select all").clicked() {
-                                select_all = true;
-                            }
-                        });
-                    });
-                    ui.add_space(TOKENS.group_gap);
-                    prop_title(
-                        ui,
-                        &format!("Records · {selected_rows} of {row_count} selected"),
-                    );
-                    if batch.rows.is_empty() {
-                        empty_state(
-                            ui,
-                            Icon::Products,
-                            "No records loaded",
-                            "Choose a CSV or XLSX file, or reuse the products loaded in the Products panel.",
-                            None,
-                        );
-                    } else {
-                    egui::ScrollArea::vertical()
-                        .id_salt("batch-rows")
-                        .max_height(240.0)
-                        .auto_shrink([false, true])
-                        .show(ui, |ui| {
-                            egui::Grid::new("batch-grid")
-                                .spacing([TOKENS.group_gap, TOKENS.group_gap])
-                                .show(ui, |ui| {
-                                    ui.label("");
-                                    for header in &batch.headers {
-                                        ui.label(
-                                            egui::RichText::new(header)
-                                                .size(TOKENS.body_small)
-                                                .strong()
-                                                .color(TOKENS.on_surface_variant),
-                                        );
-                                    }
-                                    ui.end_row();
-                                    for (index, row) in batch.rows.iter().enumerate() {
-                                        let mut checked =
-                                            batch.selected.get(index).copied().unwrap_or(false);
-                                        if m3_checkbox(ui, &mut checked, "").changed()
-                                            && let Some(slot) = batch.selected.get_mut(index)
-                                        {
-                                            *slot = checked;
-                                        }
-                                        ui.label(
-                                            egui::RichText::new(batch_row_label(
-                                                &batch.headers,
-                                                row,
-                                                index,
-                                            ))
-                                            .size(TOKENS.body_medium),
-                                        );
-                                        for header in &batch.headers {
-                                            ui.label(
-                                                egui::RichText::new(
-                                                    row.get(header)
-                                                        .map(String::as_str)
-                                                        .unwrap_or(""),
-                                                )
-                                                .size(TOKENS.body_medium),
-                                            );
-                                        }
-                                        ui.end_row();
-                                    }
-                                });
-                        });
-                    }
-                    ui.add_space(TOKENS.group_gap);
-                    prop_title(ui, "Output");
-                    ui.horizontal(|ui| {
+                paint_dialog_glass(ui);
+                ui.spacing_mut().item_spacing = egui::vec2(TOKENS.group_gap, TOKENS.group_gap);
+                input_visuals(ui);
+                if dialog_header(
+                    ui,
+                    Icon::Printer,
+                    "批量打印",
+                    Some("每条记录打印一张标签，按表格顺序发送。"),
+                ) {
+                    open = false;
+                }
+                egui::ScrollArea::vertical()
+                    .id_salt("batch-body")
+                    .max_height((max_height - 200.0).max(200.0))
+                    .auto_shrink([false, true])
+                    .show(ui, |ui| {
+                        prop_title(ui, "数据源");
                         ui.label(
-                            egui::RichText::new("Copies")
-                                .size(TOKENS.prop_label)
-                                .color(TOKENS.on_surface_variant),
+                            egui::RichText::new(batch.path.as_deref().unwrap_or("（未加载文件）"))
+                                .size(TOKENS.body_medium)
+                                .color(if batch.path.is_some() {
+                                    TOKENS.on_surface
+                                } else {
+                                    TOKENS.on_surface_variant
+                                }),
                         );
-                        let copies = ui.add(
-                            egui::DragValue::new(&mut batch.copies)
-                                .range(1..=999)
-                                .min_size(egui::vec2(96.0, TOKENS.input_height)),
-                        );
-                        focus_ring(ui, &copies, TOKENS.radius_xs);
-                        ui.add_space(TOKENS.group_gap);
-                        ui.label(
-                            egui::RichText::new("Protocol")
-                                .size(TOKENS.prop_label)
-                                .color(TOKENS.on_surface_variant),
-                        );
-                        egui::ComboBox::from_id_salt("batch-protocol")
-                            .width(96.0)
-                            .height(TOKENS.input_height)
-                            .selected_text(batch.protocol.as_str())
-                            .show_ui(ui, |ui| {
-                                for protocol in ["auto", "tspl", "zpl", "epl", "cpcl", "ipl", "dpl"]
-                                {
-                                    ui.selectable_value(
-                                        &mut batch.protocol,
-                                        protocol.to_string(),
-                                        protocol,
-                                    );
-                                }
-                            });
-                        focus_ring_by_id(ui, "batch-protocol", TOKENS.radius_xs);
-                        ui.add_space(TOKENS.group_gap);
-                        ui.label(
-                            egui::RichText::new("Printer")
-                                .size(TOKENS.prop_label)
-                                .color(TOKENS.on_surface_variant),
-                        );
-                        egui::ComboBox::from_id_salt("batch-printer")
-                            .width(190.0)
-                            .height(TOKENS.input_height)
-                            .selected_text(printer_sel.as_deref().unwrap_or("(no printer)"))
-                            .show_ui(ui, |ui| {
-                                for name in &printers {
-                                    ui.selectable_value(&mut printer_sel, Some(name.clone()), name);
-                                }
-                            });
-                        focus_ring_by_id(ui, "batch-printer", TOKENS.radius_xs);
-                    });
-                    if let Some(texture) = &batch.preview {
-                        ui.add_space(TOKENS.group_gap);
-                        prop_title(ui, "Preview");
-                        // The preview is capped so a tall label can never push
-                        // the actions out of the dialog.
-                        let size = texture.resolution_vec2();
-                        let width = 360.0f32;
-                        let preview_height = TOKENS.batch_preview_max_height;
-                        let height = if size.x > 0.0 {
-                            (size.y / size.x * width).min(preview_height)
-                        } else {
-                            width
-                        };
-                        let width = if size.y > 0.0 {
-                            (size.x / size.y * height).min(width)
-                        } else {
-                            width
-                        };
-                        ui.label(
-                            egui::RichText::new(&batch.preview_label)
-                                .size(TOKENS.body_small)
-                                .color(TOKENS.on_surface_variant),
-                        );
-                        ui.image((texture.id(), egui::vec2(width, height)));
-                    }
-                    if !batch.status.is_empty() {
-                        let kind = status_kind(&batch.status);
                         ui.horizontal(|ui| {
-                            icon_slot_sized(ui, kind.icon(), kind.color(), TOKENS.list_icon_size);
-                            ui.label(
-                                egui::RichText::new(&batch.status)
-                                    .size(TOKENS.body_small)
-                                    .color(kind.color()),
+                            if dialog_tonal_button(ui, "选择 CSV/XLSX…").clicked() {
+                                choose_clicked = true;
+                            }
+                            if dialog_tonal_button(ui, "使用已加载产品").clicked() {
+                                use_products_clicked = true;
+                            }
+                            ui.with_layout(
+                                egui::Layout::right_to_left(egui::Align::Center),
+                                |ui| {
+                                    if dialog_button(ui, "清除").clicked() {
+                                        clear = true;
+                                    }
+                                    if dialog_button(ui, "全选").clicked() {
+                                        select_all = true;
+                                    }
+                                },
                             );
                         });
-                    }
-                });
-            dialog_actions(ui, |ui| {
-                ui.add_enabled_ui(selected_rows > 0, |ui| {
-                    if dialog_filled_button(ui, "Print selected").clicked() {
-                        print_clicked = true;
-                    }
-                });
-                ui.add_enabled_ui(row_count > 0, |ui| {
-                    if dialog_button(ui, "Preview").clicked() {
-                        preview_clicked = true;
-                    }
+                        ui.add_space(TOKENS.group_gap);
+                        prop_title(ui, &format!("记录 · 已选 {selected_rows} / {row_count}"));
+                        if batch.rows.is_empty() {
+                            empty_state(
+                                ui,
+                                Icon::Products,
+                                "未加载记录",
+                                "选择 CSV 或 XLSX 文件，或复用“产品”面板中已加载的产品。",
+                                None,
+                            );
+                        } else {
+                            egui::ScrollArea::vertical()
+                                .id_salt("batch-rows")
+                                .max_height(240.0)
+                                .auto_shrink([false, true])
+                                .show(ui, |ui| {
+                                    egui::Grid::new("batch-grid")
+                                        .spacing([TOKENS.group_gap, TOKENS.group_gap])
+                                        .show(ui, |ui| {
+                                            ui.label("");
+                                            for header in &batch.headers {
+                                                ui.label(
+                                                    egui::RichText::new(header)
+                                                        .size(TOKENS.body_small)
+                                                        .strong()
+                                                        .color(TOKENS.on_surface_variant),
+                                                );
+                                            }
+                                            ui.end_row();
+                                            for (index, row) in batch.rows.iter().enumerate() {
+                                                let mut checked = batch
+                                                    .selected
+                                                    .get(index)
+                                                    .copied()
+                                                    .unwrap_or(false);
+                                                if m3_checkbox(ui, &mut checked, "").changed()
+                                                    && let Some(slot) =
+                                                        batch.selected.get_mut(index)
+                                                {
+                                                    *slot = checked;
+                                                }
+                                                ui.label(
+                                                    egui::RichText::new(batch_row_label(
+                                                        &batch.headers,
+                                                        row,
+                                                        index,
+                                                    ))
+                                                    .size(TOKENS.body_medium),
+                                                );
+                                                for header in &batch.headers {
+                                                    ui.label(
+                                                        egui::RichText::new(
+                                                            row.get(header)
+                                                                .map(String::as_str)
+                                                                .unwrap_or(""),
+                                                        )
+                                                        .size(TOKENS.body_medium),
+                                                    );
+                                                }
+                                                ui.end_row();
+                                            }
+                                        });
+                                });
+                        }
+                        ui.add_space(TOKENS.group_gap);
+                        prop_title(ui, "输出");
+                        ui.horizontal(|ui| {
+                            ui.label(
+                                egui::RichText::new("份数")
+                                    .size(TOKENS.prop_label)
+                                    .color(TOKENS.on_surface_variant),
+                            );
+                            let copies = ui.add(
+                                egui::DragValue::new(&mut batch.copies)
+                                    .range(1..=999)
+                                    .min_size(egui::vec2(96.0, TOKENS.input_height)),
+                            );
+                            focus_ring(ui, &copies, TOKENS.radius_xs);
+                            ui.add_space(TOKENS.group_gap);
+                            ui.label(
+                                egui::RichText::new("协议")
+                                    .size(TOKENS.prop_label)
+                                    .color(TOKENS.on_surface_variant),
+                            );
+                            egui::ComboBox::from_id_salt("batch-protocol")
+                                .width(96.0)
+                                .height(TOKENS.input_height)
+                                .selected_text(protocol_label(&batch.protocol))
+                                .show_ui(ui, |ui| {
+                                    for protocol in
+                                        ["auto", "tspl", "zpl", "epl", "cpcl", "ipl", "dpl"]
+                                    {
+                                        ui.selectable_value(
+                                            &mut batch.protocol,
+                                            protocol.to_string(),
+                                            protocol_label(protocol),
+                                        );
+                                    }
+                                });
+                            focus_ring_by_id(ui, "batch-protocol", TOKENS.radius_xs);
+                            ui.add_space(TOKENS.group_gap);
+                            ui.label(
+                                egui::RichText::new("打印机")
+                                    .size(TOKENS.prop_label)
+                                    .color(TOKENS.on_surface_variant),
+                            );
+                            egui::ComboBox::from_id_salt("batch-printer")
+                                .width(190.0)
+                                .height(TOKENS.input_height)
+                                .selected_text(printer_sel.as_deref().unwrap_or("（未选择打印机）"))
+                                .show_ui(ui, |ui| {
+                                    for name in &printers {
+                                        ui.selectable_value(
+                                            &mut printer_sel,
+                                            Some(name.clone()),
+                                            name,
+                                        );
+                                    }
+                                });
+                            focus_ring_by_id(ui, "batch-printer", TOKENS.radius_xs);
+                        });
+                        if let Some(texture) = &batch.preview {
+                            ui.add_space(TOKENS.group_gap);
+                            prop_title(ui, "预览");
+                            // The preview is capped so a tall label can never push
+                            // the actions out of the dialog.
+                            let size = texture.resolution_vec2();
+                            let width = 360.0f32;
+                            let preview_height = TOKENS.batch_preview_max_height;
+                            let height = if size.x > 0.0 {
+                                (size.y / size.x * width).min(preview_height)
+                            } else {
+                                width
+                            };
+                            let width = if size.y > 0.0 {
+                                (size.x / size.y * height).min(width)
+                            } else {
+                                width
+                            };
+                            ui.label(
+                                egui::RichText::new(&batch.preview_label)
+                                    .size(TOKENS.body_small)
+                                    .color(TOKENS.on_surface_variant),
+                            );
+                            ui.image((texture.id(), egui::vec2(width, height)));
+                        }
+                        if !batch.status.is_empty() {
+                            let kind = status_kind(&batch.status);
+                            ui.horizontal(|ui| {
+                                icon_slot_sized(
+                                    ui,
+                                    kind.icon(),
+                                    kind.color(),
+                                    TOKENS.list_icon_size,
+                                );
+                                ui.label(
+                                    egui::RichText::new(&batch.status)
+                                        .size(TOKENS.body_small)
+                                        .color(kind.color()),
+                                );
+                            });
+                        }
+                    });
+                dialog_actions(ui, |ui| {
+                    ui.add_enabled_ui(selected_rows > 0, |ui| {
+                        if dialog_filled_button(ui, "打印所选").clicked() {
+                            print_clicked = true;
+                        }
+                    });
+                    ui.add_enabled_ui(row_count > 0, |ui| {
+                        if dialog_button(ui, "预览").clicked() {
+                            preview_clicked = true;
+                        }
+                    });
                 });
             });
-        });
 
         self.batch.open = open;
         self.printer = printer_sel;
 
         if choose_clicked
             && let Some(path) = FileDialog::new()
-                .add_filter("Tables", &["csv", "xlsx", "xls"])
+                .add_filter("表格", &["csv", "xlsx", "xls"])
                 .pick_file()
         {
             match read_batch_table(&path) {
@@ -5207,19 +5199,19 @@ impl LabelApp {
                     self.batch.path = Some(path.to_string_lossy().into_owned());
                     self.batch.preview = None;
                     self.batch.preview_label.clear();
-                    self.batch.status = format!("Loaded {count} row(s)");
+                    self.batch.status = format!("已加载 {count} 行");
                 }
-                Err(err) => self.batch.status = format!("Load failed: {err}"),
+                Err(err) => self.batch.status = format!("加载失败：{err}"),
             }
         }
         if use_products_clicked {
             self.batch.headers = self.product_headers.clone();
             self.batch.rows = self.products.clone();
             self.batch.selected = vec![true; self.batch.rows.len()];
-            self.batch.path = Some("(loaded products)".to_string());
+            self.batch.path = Some("（已加载产品）".to_string());
             self.batch.preview = None;
             self.batch.preview_label.clear();
-            self.batch.status = format!("Using {} product row(s)", self.batch.rows.len());
+            self.batch.status = format!("使用 {} 行产品数据", self.batch.rows.len());
         }
         if select_all {
             self.batch.selected.iter_mut().for_each(|slot| *slot = true);
@@ -5257,15 +5249,10 @@ impl LabelApp {
                 paint_dialog_glass(ui);
                 ui.spacing_mut().item_spacing = egui::vec2(TOKENS.group_gap, TOKENS.group_gap);
                 input_visuals(ui);
-                if dialog_header(
-                    ui,
-                    Icon::Export,
-                    "Export",
-                    Some("Write the label to a file."),
-                ) {
+                if dialog_header(ui, Icon::Export, "导出", Some("将标签写入文件。")) {
                     open = false;
                 }
-                prop_title(ui, "Format");
+                prop_title(ui, "格式");
                 for candidate in ExportFormat::ALL {
                     let selected = candidate == format;
                     let (row, _) = list_row(ui, selected, |ui| {
@@ -5296,7 +5283,7 @@ impl LabelApp {
                     }
                 }
                 ui.add_space(TOKENS.group_gap);
-                prop_title(ui, "Resolution");
+                prop_title(ui, "分辨率");
                 ui.horizontal(|ui| {
                     for dpi in dpis {
                         if m3_chip(
@@ -5313,7 +5300,7 @@ impl LabelApp {
                 ui.add_space(TOKENS.item_gap);
                 ui.label(
                     egui::RichText::new(format!(
-                        "label.{} · {:.0} × {:.0} mm at {:.0} dpi",
+                        "label.{} · {:.0} × {:.0} mm，{:.0} dpi",
                         format.extension(),
                         self.doc.page.w,
                         self.doc.page.h,
@@ -5323,10 +5310,10 @@ impl LabelApp {
                     .color(TOKENS.on_surface_variant),
                 );
                 dialog_actions(ui, |ui| {
-                    if dialog_filled_button(ui, "Export…").clicked() {
+                    if dialog_filled_button(ui, "导出…").clicked() {
                         export_clicked = true;
                     }
-                    if dialog_button(ui, "Cancel").clicked() {
+                    if dialog_button(ui, "取消").clicked() {
                         open = false;
                     }
                 });
@@ -5347,7 +5334,7 @@ impl LabelApp {
         let mut print_clicked = false;
         let has_printer = !printers.is_empty();
         let summary = format!(
-            "{} · {:.0} × {:.0} mm · {} object(s)",
+            "{} · {:.0} × {:.0} mm · {} 个对象",
             self.doc.name,
             self.doc.page.w,
             self.doc.page.h,
@@ -5366,7 +5353,7 @@ impl LabelApp {
                 paint_dialog_glass(ui);
                 ui.spacing_mut().item_spacing = egui::vec2(TOKENS.group_gap, TOKENS.group_gap);
                 input_visuals(ui);
-                if dialog_header(ui, Icon::Printer, "Print", Some(&summary)) {
+                if dialog_header(ui, Icon::Printer, "打印", Some(&summary)) {
                     open = false;
                 }
                 if let Some(texture) = &texture {
@@ -5384,12 +5371,12 @@ impl LabelApp {
                             });
                         });
                 }
-                prop_row(ui, "Printer", |ui| {
+                prop_row(ui, "打印机", |ui| {
                     let width = prop_combo_width(ui);
                     egui::ComboBox::from_id_salt("print-printer")
                         .width(width)
                         .height(TOKENS.input_height)
-                        .selected_text(printer_sel.as_deref().unwrap_or("(no printer)"))
+                        .selected_text(printer_sel.as_deref().unwrap_or("（未选择打印机）"))
                         .show_ui(ui, |ui| {
                             for name in &printers {
                                 ui.selectable_value(&mut printer_sel, Some(name.clone()), name);
@@ -5397,24 +5384,24 @@ impl LabelApp {
                         });
                     focus_ring_by_id(ui, "print-printer", TOKENS.radius_xs);
                 });
-                prop_row(ui, "Protocol", |ui| {
+                prop_row(ui, "协议", |ui| {
                     let width = prop_combo_width(ui);
                     egui::ComboBox::from_id_salt("print-protocol")
                         .width(width)
                         .height(TOKENS.input_height)
-                        .selected_text(self.print_protocol.as_str())
+                        .selected_text(protocol_label(&self.print_protocol))
                         .show_ui(ui, |ui| {
                             for protocol in ["auto", "tspl", "zpl", "epl", "cpcl", "ipl", "dpl"] {
                                 ui.selectable_value(
                                     &mut self.print_protocol,
                                     protocol.to_string(),
-                                    protocol,
+                                    protocol_label(protocol),
                                 );
                             }
                         });
                     focus_ring_by_id(ui, "print-protocol", TOKENS.radius_xs);
                 });
-                prop_row(ui, "Copies", |ui| {
+                prop_row(ui, "份数", |ui| {
                     prop_drag_value(
                         ui,
                         egui::DragValue::new(&mut self.print.copies).range(1..=999),
@@ -5434,11 +5421,11 @@ impl LabelApp {
                 }
                 dialog_actions(ui, |ui| {
                     ui.add_enabled_ui(has_printer, |ui| {
-                        if dialog_filled_button(ui, "Print").clicked() {
+                        if dialog_filled_button(ui, "打印").clicked() {
                             print_clicked = true;
                         }
                     });
-                    if dialog_button(ui, "Cancel").clicked() {
+                    if dialog_button(ui, "取消").clicked() {
                         open = false;
                     }
                 });
@@ -5468,7 +5455,7 @@ impl LabelApp {
             .position(|selected| *selected)
             .unwrap_or(0);
         let Some(row) = self.batch.rows.get(row_index).cloned() else {
-            self.batch.status = "No rows to preview".to_string();
+            self.batch.status = "没有可预览的行".to_string();
             return;
         };
         let mut doc = self.effective_doc();
@@ -5481,19 +5468,19 @@ impl LabelApp {
                     Some(ctx.load_texture("batch-preview", image, egui::TextureOptions::LINEAR));
                 let label = batch_row_label(&self.batch.headers, &row, row_index);
                 self.batch.preview_label = label.clone();
-                self.batch.status = format!("Preview: {label}");
+                self.batch.status = format!("预览：{label}");
                 ctx.request_repaint();
             }
             Err(err) => {
                 self.batch.preview = None;
-                self.batch.status = format!("Preview render failed: {err}");
+                self.batch.status = format!("预览渲染失败：{err}");
             }
         }
     }
 
     fn print_batch_selected(&mut self) {
         let Some(printer) = self.printer.clone().or_else(default_printer) else {
-            self.batch.status = "No printer selected".to_string();
+            self.batch.status = "未选择打印机".to_string();
             return;
         };
         let protocol = detect_protocol(&self.batch.protocol, &printer);
@@ -5506,7 +5493,7 @@ impl LabelApp {
             .filter_map(|(index, selected)| selected.then_some(index))
             .collect();
         if selected.is_empty() {
-            self.batch.status = "No rows selected".to_string();
+            self.batch.status = "未选择任何行".to_string();
             return;
         }
         let mut sent = 0usize;
@@ -5534,12 +5521,12 @@ impl LabelApp {
         }
         self.batch.status = if failed == 0 {
             format!(
-                "Printed {sent} label(s) {} to {printer}",
+                "已打印 {sent} 张标签 {} 到 {printer}",
                 protocol.to_ascii_uppercase()
             )
         } else {
             format!(
-                "Printed {sent} label(s), {failed} failed {} to {printer}: {last_error}",
+                "已打印 {sent} 张标签，{failed} 张失败 {} 到 {printer}：{last_error}",
                 protocol.to_ascii_uppercase()
             )
         };
@@ -5552,7 +5539,7 @@ impl LabelApp {
             self.selected.clear();
             self.dirty = true;
             self.in_history = true;
-            self.status = "Undo".to_string();
+            self.status = "撤销".to_string();
         }
     }
 
@@ -5563,7 +5550,7 @@ impl LabelApp {
             self.selected.clear();
             self.dirty = true;
             self.in_history = true;
-            self.status = "Redo".to_string();
+            self.status = "重做".to_string();
         }
     }
 }
@@ -5599,7 +5586,7 @@ fn batch_row_label(headers: &[String], row: &HashMap<String, String>, index: usi
             }
         }
     }
-    format!("Row {}", index + 1)
+    format!("第 {} 行", index + 1)
 }
 
 fn apply_batch_row(doc: &mut Document, row: &HashMap<String, String>) {
@@ -5648,6 +5635,38 @@ fn detect_protocol<'a>(selection: &'a str, printer: &str) -> &'a str {
     }
 }
 
+fn protocol_label(protocol: &str) -> &str {
+    match protocol {
+        "auto" => "自动",
+        "tspl" => "TSPL",
+        "zpl" => "ZPL",
+        "epl" => "EPL2",
+        "cpcl" => "CPCL",
+        "ipl" => "IPL",
+        "dpl" => "DPL",
+        _ => protocol,
+    }
+}
+
+fn image_fit_label(fit: &str) -> &str {
+    match fit {
+        "fill" => "填充",
+        "contain" => "包含",
+        "cover" => "覆盖",
+        _ => fit,
+    }
+}
+
+fn shape_kind_label(kind: &str) -> &str {
+    match kind {
+        "rect" => "矩形",
+        "ellipse" => "椭圆",
+        "triangle" => "三角形",
+        "diamond" => "菱形",
+        _ => kind,
+    }
+}
+
 fn render_batch_protocol(
     doc: &Document,
     protocol: &str,
@@ -5672,16 +5691,16 @@ fn read_batch_table(path: &std::path::Path) -> Result<ProductRows, String> {
     match ext.as_str() {
         "csv" => {
             let mut reader =
-                csv::Reader::from_path(path).map_err(|err| format!("cannot open CSV: {err}"))?;
+                csv::Reader::from_path(path).map_err(|err| format!("无法打开 CSV：{err}"))?;
             let headers: Vec<String> = reader
                 .headers()
-                .map_err(|err| format!("cannot read CSV header: {err}"))?
+                .map_err(|err| format!("无法读取 CSV 表头：{err}"))?
                 .iter()
                 .map(|header| header.to_string())
                 .collect();
             let mut rows = Vec::new();
             for record in reader.records() {
-                let record = record.map_err(|err| format!("cannot read CSV row: {err}"))?;
+                let record = record.map_err(|err| format!("无法读取 CSV 行：{err}"))?;
                 let mut values = HashMap::new();
                 for (header, value) in headers.iter().zip(record.iter()) {
                     values.insert(header.clone(), value.to_string());
@@ -5692,15 +5711,15 @@ fn read_batch_table(path: &std::path::Path) -> Result<ProductRows, String> {
         }
         "xlsx" | "xls" => {
             let mut workbook = calamine::open_workbook_auto(path)
-                .map_err(|err| format!("cannot open workbook: {err}"))?;
+                .map_err(|err| format!("无法打开工作簿：{err}"))?;
             let range = workbook
                 .worksheet_range_at(0)
-                .ok_or_else(|| "the workbook has no worksheet".to_string())?
-                .map_err(|err| format!("cannot read worksheet: {err}"))?;
+                .ok_or_else(|| "工作簿没有工作表".to_string())?
+                .map_err(|err| format!("无法读取工作表：{err}"))?;
             let mut rows_iter = range.rows();
             let headers: Vec<String> = rows_iter
                 .next()
-                .ok_or_else(|| "the worksheet is empty".to_string())?
+                .ok_or_else(|| "工作表为空".to_string())?
                 .iter()
                 .map(|cell| cell.to_string())
                 .collect();
@@ -5715,9 +5734,9 @@ fn read_batch_table(path: &std::path::Path) -> Result<ProductRows, String> {
             Ok((headers, rows))
         }
         _ => Err(format!(
-            "unsupported file type: {}",
+            "不支持的文件类型：{}",
             if ext.is_empty() {
-                "(none)"
+                "（无）"
             } else {
                 ext.as_str()
             }
@@ -5843,50 +5862,50 @@ impl LabelApp {
                     );
                     ui.add_space(TOKENS.group_gap);
                     egui::MenuBar::new().ui(ui, |ui| {
-                        ui.menu_button("File", |ui| {
-                            if menu_item(ui, "Open…  (Ctrl+O)").clicked() {
+                        ui.menu_button("文件", |ui| {
+                            if menu_item(ui, "打开…  (Ctrl+O)").clicked() {
                                 self.open_file();
                                 ui.close();
                             }
-                            if menu_item(ui, "Import BTW preview…").clicked() {
+                            if menu_item(ui, "导入 BTW 预览…").clicked() {
                                 self.import_btw(false);
                                 ui.close();
                             }
-                            if menu_item(ui, "Import BTW objects…").clicked() {
+                            if menu_item(ui, "导入 BTW 对象…").clicked() {
                                 self.import_btw(true);
                                 ui.close();
                             }
-                            if menu_item(ui, "Save  (Ctrl+S)").clicked() {
+                            if menu_item(ui, "保存  (Ctrl+S)").clicked() {
                                 self.save();
                                 ui.close();
                             }
-                            if menu_item(ui, "Save As…  (Ctrl+Shift+S)").clicked() {
+                            if menu_item(ui, "另存为…  (Ctrl+Shift+S)").clicked() {
                                 self.save_as();
                                 ui.close();
                             }
                             ui.separator();
-                            if menu_item(ui, "Export…").clicked() {
+                            if menu_item(ui, "导出…").clicked() {
                                 self.export.open = true;
                                 ui.close();
                             }
-                            if menu_item(ui, "Print…  (Ctrl+P)").clicked() {
+                            if menu_item(ui, "打印…  (Ctrl+P)").clicked() {
                                 self.print.open = true;
                                 self.print.status.clear();
                                 ui.close();
                             }
-                            if menu_item(ui, "Batch print…").clicked() {
+                            if menu_item(ui, "批量打印…").clicked() {
                                 self.batch.open = true;
                                 ui.close();
                             }
                             ui.separator();
-                            if menu_item(ui, "Recover autosave").clicked() {
+                            if menu_item(ui, "恢复自动保存").clicked() {
                                 self.recover_autosave();
                                 ui.close();
                             }
                         });
-                        ui.menu_button("Help", |ui| {
-                            ui.label("LabelForge — pure Rust label studio");
-                            ui.label("BarTender feature parity: in progress");
+                        ui.menu_button("帮助", |ui| {
+                            ui.label("LabelForge — 纯 Rust 标签设计器");
+                            ui.label("BarTender 功能对齐：进行中");
                         });
                     });
                     ui.add_space(TOKENS.group_gap);
@@ -5944,7 +5963,7 @@ impl LabelApp {
                             Icon::Fit,
                             TOKENS.surface_container,
                             self.zoom_mode == ZoomMode::Fit,
-                            "Fit the label to the canvas",
+                            "适应标签到画布",
                         )
                         .clicked()
                         {
@@ -5962,25 +5981,13 @@ impl LabelApp {
                                 );
                             },
                         );
-                        if m3_icon_button(
-                            ui,
-                            Icon::Plus,
-                            TOKENS.surface_container,
-                            false,
-                            "Zoom in",
-                        )
-                        .clicked()
+                        if m3_icon_button(ui, Icon::Plus, TOKENS.surface_container, false, "放大")
+                            .clicked()
                         {
                             self.step_zoom(1.25);
                         }
-                        if m3_icon_button(
-                            ui,
-                            Icon::Minus,
-                            TOKENS.surface_container,
-                            false,
-                            "Zoom out",
-                        )
-                        .clicked()
+                        if m3_icon_button(ui, Icon::Minus, TOKENS.surface_container, false, "缩小")
+                            .clicked()
                         {
                             self.step_zoom(0.8);
                         }
@@ -5998,7 +6005,7 @@ impl LabelApp {
                                 focus_ring(ui, &zoom, TOKENS.radius_full);
                             });
                             ui.label(
-                                egui::RichText::new("Zoom")
+                                egui::RichText::new("缩放")
                                     .size(TOKENS.body_small)
                                     .color(TOKENS.on_surface_variant),
                             );
@@ -6021,13 +6028,13 @@ impl LabelApp {
                                     }
                                 },
                             );
-                            segment(ui, format!("{} selected", self.selected.len()));
+                            segment(ui, format!("已选 {}", self.selected.len()));
                         }
-                        segment(ui, format!("{} objects", self.doc.elements.len()));
+                        segment(ui, format!("{} 个对象", self.doc.elements.len()));
                         if density == StatusDensity::Full {
                             segment(
                                 ui,
-                                format!("{:.1} x {:.1} mm", self.doc.page.w, self.doc.page.h),
+                                format!("{:.1} × {:.1} mm", self.doc.page.w, self.doc.page.h),
                             );
                         }
                         ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
@@ -6097,16 +6104,16 @@ impl LabelApp {
                                 ui,
                                 TOKENS.surface_container,
                                 Icon::Objects,
-                                "Objects",
+                                "对象",
                                 HeaderSlot::count(count),
                             );
                             if count == 0
                                 && empty_state(
                                     ui,
                                     Icon::Objects,
-                                    "No objects yet",
-                                    "Add text, a barcode or a shape from the toolbar to start the label.",
-                                    Some("Add text"),
+                                    "暂无对象",
+                                    "从工具栏添加文本、条码或形状来开始设计。",
+                                    Some("添加文本"),
                                 )
                             {
                                 self.add_element(Tool::Text);
@@ -6163,11 +6170,8 @@ impl LabelApp {
                                         (ui.available_width() - toggles - TOKENS.group_gap)
                                             .max(0.0);
                                     if caption_width >= 24.0 {
-                                        let caption = if grouped {
-                                            format!("{id} [G]")
-                                        } else {
-                                            id
-                                        };
+                                        let caption =
+                                            if grouped { format!("{id} [组]") } else { id };
                                         let text_width = ui
                                             .painter()
                                             .layout_no_wrap(
@@ -6197,9 +6201,9 @@ impl LabelApp {
                                             ui.spacing_mut().item_spacing =
                                                 egui::vec2(TOKENS.item_gap, TOKENS.item_gap);
                                             let lock_hint = if locked {
-                                                "Locked — click to unlock"
+                                                "已锁定 — 点击解锁"
                                             } else {
-                                                "Lock this object"
+                                                "锁定此对象"
                                             };
                                             if m3_toggle_icon(
                                                 ui,
@@ -6219,9 +6223,9 @@ impl LabelApp {
                                                 self.dirty = true;
                                             }
                                             let eye_hint = if hidden {
-                                                "Hidden — click to show"
+                                                "已隐藏 — 点击显示"
                                             } else {
-                                                "Hide this object"
+                                                "隐藏此对象"
                                             };
                                             if m3_toggle_icon(
                                                 ui,
@@ -6240,8 +6244,7 @@ impl LabelApp {
                                     );
                                 });
                                 if row.clicked() {
-                                    let add =
-                                        ui.input(|i| i.modifiers.shift || i.modifiers.ctrl);
+                                    let add = ui.input(|i| i.modifiers.shift || i.modifiers.ctrl);
                                     if add {
                                         self.toggle_select(index);
                                     } else {
@@ -6251,12 +6254,12 @@ impl LabelApp {
                             }
                         }
                         LeftTab::Library => {
-                            let save = ("Save", "Save the current label to the library");
+                            let save = ("保存", "将当前标签保存到标签库");
                             if section_header(
                                 ui,
                                 TOKENS.surface_container,
                                 Icon::Library,
-                                "Library",
+                                "标签库",
                                 HeaderSlot::count_action(self.library.len(), save),
                             ) {
                                 self.save_to_library();
@@ -6266,9 +6269,9 @@ impl LabelApp {
                                 && empty_state(
                                     ui,
                                     Icon::Library,
-                                    "The library is empty",
-                                    "Save the label you are working on to reuse it later.",
-                                    Some("Save current label"),
+                                    "标签库为空",
+                                    "保存当前标签，以便以后重复使用。",
+                                    Some("保存当前标签"),
                                 )
                             {
                                 self.save_to_library();
@@ -6286,12 +6289,12 @@ impl LabelApp {
                             ui.add_space(TOKENS.group_gap);
                             h_divider(ui);
                             ui.add_space(TOKENS.group_gap);
-                            let save = ("Save", "Save the selected objects as a component");
+                            let save = ("保存", "将所选对象保存为组件");
                             if section_header(
                                 ui,
                                 TOKENS.surface_container,
                                 Icon::Components,
-                                "Components",
+                                "组件",
                                 HeaderSlot::count_action(self.components.len(), save),
                             ) {
                                 self.save_component();
@@ -6301,15 +6304,15 @@ impl LabelApp {
                                 && empty_state(
                                     ui,
                                     Icon::Components,
-                                    "No components",
-                                    "Select objects on the canvas, then save them as one reusable component.",
-                                    Some("Save selection"),
+                                    "暂无组件",
+                                    "在画布上选择对象，然后将它们保存为一个可复用组件。",
+                                    Some("保存所选对象"),
                                 )
                             {
                                 self.save_component();
                             }
                             for (index, entry) in entries.iter().enumerate() {
-                                let caption = format!("{} objects", entry.elements);
+                                let caption = format!("{} 个对象", entry.elements);
                                 let (row, _) = list_row(ui, false, |ui| {
                                     row_text_with_caption(ui, &entry.name, &caption);
                                 });
@@ -6319,12 +6322,12 @@ impl LabelApp {
                             }
                         }
                         LeftTab::Templates => {
-                            let save = ("Save", "Save this label as a template");
+                            let save = ("保存", "将当前标签保存为模板");
                             if section_header(
                                 ui,
                                 TOKENS.surface_container,
                                 Icon::Templates,
-                                "Templates",
+                                "模板",
                                 HeaderSlot::count_action(self.templates.len(), save),
                             ) {
                                 self.save_template();
@@ -6334,9 +6337,9 @@ impl LabelApp {
                                 && empty_state(
                                     ui,
                                     Icon::Templates,
-                                    "No templates",
-                                    "Save this label as a template to reuse its layout on other labels.",
-                                    Some("Save as template"),
+                                    "暂无模板",
+                                    "将当前标签保存为模板，以便在其他标签中复用布局。",
+                                    Some("保存为模板"),
                                 )
                             {
                                 self.save_template();
@@ -6352,12 +6355,12 @@ impl LabelApp {
                             }
                         }
                         LeftTab::Products => {
-                            let load = ("Load…", "Load products from a CSV file");
+                            let load = ("加载…", "从 CSV 文件加载产品");
                             if section_header(
                                 ui,
                                 TOKENS.surface_container,
                                 Icon::Products,
-                                "Products",
+                                "产品",
                                 HeaderSlot::count_action(self.products.len(), load),
                             ) {
                                 self.load_products_csv();
@@ -6367,9 +6370,9 @@ impl LabelApp {
                                 && empty_state(
                                     ui,
                                     Icon::Products,
-                                    "No products loaded",
-                                    "Load a CSV with one row per product to fill the label variables.",
-                                    Some("Load CSV…"),
+                                    "尚未加载产品",
+                                    "加载每行一个产品的 CSV，用于填充标签变量。",
+                                    Some("加载 CSV…"),
                                 )
                             {
                                 self.load_products_csv();
@@ -6404,13 +6407,13 @@ impl LabelApp {
                     .show(ui, |ui| {
                         input_visuals(ui);
                         ui.label(
-                            egui::RichText::new("Properties")
+                            egui::RichText::new("属性")
                                 .size(TOKENS.title_small)
                                 .strong()
                                 .color(TOKENS.on_surface),
                         );
                         if self.selected.is_empty() {
-                            ui.label(empty_hint("Nothing selected: editing the document."));
+                            ui.label(empty_hint("未选择对象：正在编辑文档。"));
                         }
                         ui.add_space(TOKENS.item_gap);
 
@@ -6428,7 +6431,7 @@ impl LabelApp {
                                         ui,
                                         TOKENS.surface_container_high,
                                         Icon::Position,
-                                        "Position & size",
+                                        "位置与尺寸",
                                         HeaderSlot::NONE,
                                     );
                                     if prop_row(ui, "X", |ui| {
@@ -6483,15 +6486,15 @@ impl LabelApp {
                                             ui,
                                             TOKENS.surface_container_high,
                                             icon,
-                                            "Text",
+                                            "文本",
                                             HeaderSlot::NONE,
                                         );
-                                        if prop_row(ui, "Content", |ui| {
+                                        if prop_row(ui, "内容", |ui| {
                                             prop_multiline(ui, &mut text.html, 3).changed()
                                         }) {
                                             self.dirty = true;
                                         }
-                                        if prop_row(ui, "Size", |ui| {
+                                        if prop_row(ui, "字号", |ui| {
                                             prop_drag_value(
                                                 ui,
                                                 egui::DragValue::new(&mut text.size)
@@ -6502,23 +6505,23 @@ impl LabelApp {
                                         }) {
                                             self.dirty = true;
                                         }
-                                        prop_block(ui, "Style", |ui| {
-                                            m3_checkbox(ui, &mut text.bold, "Bold");
-                                            m3_checkbox(ui, &mut text.fit, "Fit");
-                                            m3_checkbox(ui, &mut text.wrap, "Wrap");
+                                        prop_block(ui, "样式", |ui| {
+                                            m3_checkbox(ui, &mut text.bold, "粗体");
+                                            m3_checkbox(ui, &mut text.fit, "适应");
+                                            m3_checkbox(ui, &mut text.wrap, "换行");
                                         });
-                                        prop_block(ui, "Align", |ui| {
-                                            if m3_chip(ui, "Left", text.align == "left").clicked() {
+                                        prop_block(ui, "对齐", |ui| {
+                                            if m3_chip(ui, "左对齐", text.align == "left").clicked() {
                                                 text.align = "left".to_string();
                                                 self.dirty = true;
                                             }
-                                            if m3_chip(ui, "Center", text.align == "center")
+                                            if m3_chip(ui, "居中", text.align == "center")
                                                 .clicked()
                                             {
                                                 text.align = "center".to_string();
                                                 self.dirty = true;
                                             }
-                                            if m3_chip(ui, "Right", text.align == "right").clicked()
+                                            if m3_chip(ui, "右对齐", text.align == "right").clicked()
                                             {
                                                 text.align = "right".to_string();
                                                 self.dirty = true;
@@ -6530,10 +6533,10 @@ impl LabelApp {
                                             ui,
                                             TOKENS.surface_container_high,
                                             icon,
-                                            "Barcode",
+                                            "条码",
                                             HeaderSlot::NONE,
                                         );
-                                        prop_row(ui, "Format", |ui| {
+                                        prop_row(ui, "格式", |ui| {
                                             let width = prop_combo_width(ui);
                                             egui::ComboBox::from_id_salt("barcode-format")
                                                 .width(width)
@@ -6572,13 +6575,13 @@ impl LabelApp {
                                                 });
                                             focus_ring_by_id(ui, "barcode-format", TOKENS.radius_xs);
                                         });
-                                        if prop_row(ui, "Value", |ui| {
+                                        if prop_row(ui, "值", |ui| {
                                             prop_text(ui, &mut barcode.value).changed()
                                         }) {
                                             self.dirty = true;
                                         }
-                                        prop_row(ui, "Text", |ui| {
-                                            m3_checkbox(ui, &mut barcode.show_text, "Show text");
+                                        prop_row(ui, "文本", |ui| {
+                                            m3_checkbox(ui, &mut barcode.show_text, "显示文本");
                                         });
                                     }
                                     Element::Qr(qr) => {
@@ -6586,15 +6589,15 @@ impl LabelApp {
                                             ui,
                                             TOKENS.surface_container_high,
                                             icon,
-                                            "QR code",
+                                            "二维码",
                                             HeaderSlot::NONE,
                                         );
-                                        if prop_row(ui, "Value", |ui| {
+                                        if prop_row(ui, "值", |ui| {
                                             prop_multiline(ui, &mut qr.value, 3).changed()
                                         }) {
                                             self.dirty = true;
                                         }
-                                        prop_row(ui, "ECC", |ui| {
+                                        prop_row(ui, "纠错", |ui| {
                                             let width = prop_combo_width(ui);
                                             egui::ComboBox::from_id_salt("qr-ecc")
                                                 .width(width)
@@ -6622,16 +6625,16 @@ impl LabelApp {
                                             ui,
                                             TOKENS.surface_container_high,
                                             icon,
-                                            "Image",
+                                            "图片",
                                             HeaderSlot::NONE,
                                         );
-                                        prop_row(ui, "Fit", |ui| {
+                                        prop_row(ui, "适应方式", |ui| {
                                             let width = prop_combo_width(ui);
                                             egui::ComboBox::from_id_salt("image-fit")
                                                 .width(width)
                                                 .height(TOKENS.input_height)
                                                 .selected_text(
-                                                    image.fit.as_deref().unwrap_or("fill"),
+                                                    image_fit_label(image.fit.as_deref().unwrap_or("fill")),
                                                 )
                                                 .show_ui(ui, |ui| {
                                                     for mode in ["fill", "contain", "cover"] {
@@ -6639,7 +6642,7 @@ impl LabelApp {
                                                             .selectable_value(
                                                                 &mut image.fit,
                                                                 Some(mode.to_string()),
-                                                                mode,
+                                                                image_fit_label(mode),
                                                             )
                                                             .clicked()
                                                         {
@@ -6649,7 +6652,7 @@ impl LabelApp {
                                                 });
                                             focus_ring_by_id(ui, "image-fit", TOKENS.radius_xs);
                                         });
-                                        if prop_row(ui, "Opacity", |ui| {
+                                        if prop_row(ui, "不透明度", |ui| {
                                             let mut opacity = image.opacity.unwrap_or(1.0);
                                             let changed = prop_drag_value(
                                                 ui,
@@ -6671,15 +6674,15 @@ impl LabelApp {
                                             ui,
                                             TOKENS.surface_container_high,
                                             icon,
-                                            "Shape",
+                                            "形状",
                                             HeaderSlot::NONE,
                                         );
-                                        prop_row(ui, "Type", |ui| {
+                                        prop_row(ui, "类型", |ui| {
                                             let width = prop_combo_width(ui);
                                             egui::ComboBox::from_id_salt("shape-type")
                                                 .width(width)
                                                 .height(TOKENS.input_height)
-                                                .selected_text(&shape.shape)
+                                                .selected_text(shape_kind_label(&shape.shape))
                                                 .show_ui(ui, |ui| {
                                                     for kind in
                                                         ["rect", "ellipse", "triangle", "diamond"]
@@ -6688,7 +6691,7 @@ impl LabelApp {
                                                             .selectable_value(
                                                                 &mut shape.shape,
                                                                 kind.to_string(),
-                                                                kind,
+                                                                shape_kind_label(kind),
                                                             )
                                                             .clicked()
                                                         {
@@ -6699,8 +6702,8 @@ impl LabelApp {
                                             focus_ring_by_id(ui, "shape-type", TOKENS.radius_xs);
 
                                         });
-                                        if prop_row(ui, "Fill", |ui| {
-                                            m3_checkbox(ui, &mut shape.fill.is_some(), "Fill")
+                                        if prop_row(ui, "填充", |ui| {
+                                            m3_checkbox(ui, &mut shape.fill.is_some(), "填充")
                                                 .changed()
                                         }) {
                                             shape.fill = if shape.fill.is_some() {
@@ -6721,19 +6724,19 @@ impl LabelApp {
                                                     ui,
                                                     TOKENS.surface_container_high,
                                                     icon,
-                                                    "Table",
+                                                    "表格",
                                                     HeaderSlot::NONE,
                                                 );
                                                 ui.add_space(TOKENS.item_gap);
 
-                                                if prop_row(ui, "Font", |ui| {
+                                                if prop_row(ui, "字体", |ui| {
                                                     let width = ui.available_width();
                                                     ui.add(
                                                         egui::TextEdit::singleline(
                                                             &mut table.font,
                                                         )
                                                         .desired_width(f32::INFINITY)
-                                                        .hint_text("Font family")
+                                                        .hint_text("字体")
                                                         .min_size(egui::vec2(
                                                             width,
                                                             TOKENS.input_height,
@@ -6744,7 +6747,7 @@ impl LabelApp {
                                                 }) {
                                                     self.dirty = true;
                                                 }
-                                                if prop_row(ui, "Size", |ui| {
+                                                if prop_row(ui, "字号", |ui| {
                                                     prop_drag_value(
                                                         ui,
                                                         egui::DragValue::new(&mut table.size)
@@ -6756,7 +6759,7 @@ impl LabelApp {
                                                 }) {
                                                     self.dirty = true;
                                                 }
-                                                if prop_row(ui, "Color", |ui| {
+                                                if prop_row(ui, "颜色", |ui| {
                                                     let width = ui.available_width();
                                                     ui.add(
                                                         egui::TextEdit::singleline(
@@ -6775,8 +6778,8 @@ impl LabelApp {
                                                     self.dirty = true;
                                                 }
 
-                                                prop_block(ui, "Header", |ui| {
-                                                    if m3_checkbox(ui, &mut table.header, "Header")
+                                                prop_block(ui, "表头", |ui| {
+                                                    if m3_checkbox(ui, &mut table.header, "表头")
                                                         .changed()
                                                     {
                                                         self.dirty = true;
@@ -6785,7 +6788,7 @@ impl LabelApp {
                                                         table.header,
                                                         egui::Checkbox::new(
                                                             &mut table.header_bold,
-                                                            "Bold header",
+                                                            "表头加粗",
                                                         ),
                                                     );
                                                     focus_ring(ui, &bold_header, TOKENS.radius_xs);
@@ -6793,9 +6796,9 @@ impl LabelApp {
                                                         self.dirty = true;
                                                     }
                                                 });
-                                                prop_row(ui, "Header fill", |ui| {
+                                                prop_row(ui, "表头填充", |ui| {
                                                     let mut fill_on = table.header_fill.is_some();
-                                                    if m3_checkbox(ui, &mut fill_on, "Fill")
+                                                    if m3_checkbox(ui, &mut fill_on, "填充")
                                                         .changed()
                                                     {
                                                         table.header_fill = fill_on
@@ -6823,9 +6826,9 @@ impl LabelApp {
                                                         }
                                                     }
                                                 });
-                                                prop_row(ui, "Grid lines", |ui| {
+                                                prop_row(ui, "网格线", |ui| {
                                                     let mut grid_on = table.grid.is_some();
-                                                    if m3_checkbox(ui, &mut grid_on, "Lines")
+                                                    if m3_checkbox(ui, &mut grid_on, "线条")
                                                         .changed()
                                                     {
                                                         table.grid =
@@ -6852,7 +6855,7 @@ impl LabelApp {
                                                         }
                                                     }
                                                 });
-                                                if prop_row(ui, "Row height", |ui| {
+                                                if prop_row(ui, "行高", |ui| {
                                                     prop_drag_value(
                                                         ui,
                                                         egui::DragValue::new(&mut table.row_height)
@@ -6864,7 +6867,7 @@ impl LabelApp {
                                                 }) {
                                                     self.dirty = true;
                                                 }
-                                                if prop_row(ui, "Padding", |ui| {
+                                                if prop_row(ui, "内边距", |ui| {
                                                     prop_drag_value(
                                                         ui,
                                                         egui::DragValue::new(&mut table.pad)
@@ -6882,15 +6885,15 @@ impl LabelApp {
                                                     ui,
                                                     TOKENS.surface_container_high,
                                                     icon,
-                                                    "Columns",
+                                                    "列",
                                                     HeaderSlot::count_action(
                                                         table.columns.len(),
-                                                        ("Add", "Add a column"),
+                                                        ("添加", "添加列"),
                                                     ),
                                                 ) {
                                                     table.columns.push(TableColumn {
                                                         title: format!(
-                                                            "Column {}",
+                                                            "列 {}",
                                                             table.columns.len() + 1
                                                         ),
                                                         width: 0.0,
@@ -6914,7 +6917,7 @@ impl LabelApp {
                                                             ])
                                                             .show(ui, |ui| {
                                                                 for header in
-                                                                    ["Title", "Width", "Field", ""]
+                                                                    ["标题", "宽度", "字段", ""]
                                                                 {
                                                                     ui.label(
                                                                         egui::RichText::new(header)
@@ -6990,10 +6993,10 @@ impl LabelApp {
                                                                         column_count > 1,
                                                                         |ui| {
                                                                             if panel_button(
-                                                                                ui, "Delete",
+                                                                                ui, "删除",
                                                                             )
                                                                             .on_hover_text(
-                                                                                "Delete column",
+                                                                                "删除列",
                                                                             )
                                                                             .clicked()
                                                                             {
@@ -7021,10 +7024,10 @@ impl LabelApp {
                                                     ui,
                                                     TOKENS.surface_container_high,
                                                     icon,
-                                                    "Rows",
+                                                    "行",
                                                     HeaderSlot::count_action(
                                                         table.rows.len(),
-                                                        ("Add", "Add a row"),
+                                                        ("添加", "添加行"),
                                                     ),
                                                 ) {
                                                     table.rows.push(vec![
@@ -7106,8 +7109,8 @@ impl LabelApp {
                                                                             ui.label("");
                                                                         }
                                                                     }
-                                                                    if panel_button(ui, "Delete")
-                                                                        .on_hover_text("Delete row")
+                                                                    if panel_button(ui, "删除")
+                                                                        .on_hover_text("删除行")
                                                                         .clicked()
                                                                     {
                                                                         remove_row = Some(row_index);
@@ -7124,7 +7127,7 @@ impl LabelApp {
                                     }
                                     _ => {
                                         ui.label(empty_hint(
-                                            "No editable properties in this milestone.",
+                                            "此版本暂无可编辑属性。",
                                         ));
                                     }
                                 }
@@ -7134,10 +7137,10 @@ impl LabelApp {
                                 ui,
                                 TOKENS.surface_container_high,
                                 Icon::Document,
-                                "Document",
+                                "文档",
                                 HeaderSlot::NONE,
                             );
-                            if prop_row(ui, "Width", |ui| {
+                            if prop_row(ui, "宽度", |ui| {
                                 prop_drag_value(
                                     ui,
                                     egui::DragValue::new(&mut self.doc.page.w)
@@ -7148,7 +7151,7 @@ impl LabelApp {
                             }) {
                                 self.dirty = true;
                             }
-                            if prop_row(ui, "Height", |ui| {
+                            if prop_row(ui, "高度", |ui| {
                                 prop_drag_value(
                                     ui,
                                     egui::DragValue::new(&mut self.doc.page.h)
@@ -7159,7 +7162,7 @@ impl LabelApp {
                             }) {
                                 self.dirty = true;
                             }
-                            if prop_row(ui, "Background", |ui| {
+                            if prop_row(ui, "背景", |ui| {
                                 prop_text(ui, &mut self.doc.page.bg).changed()
                             }) {
                                 self.dirty = true;
@@ -7170,28 +7173,28 @@ impl LabelApp {
                                 ui,
                                 TOKENS.surface_container_high,
                                 Icon::Master,
-                                "Master page",
+                                "母版页",
                                 HeaderSlot::NONE,
                             );
                             let master_path = self
                                 .master_path
                                 .clone()
-                                .unwrap_or_else(|| "(none)".to_string());
+                                .unwrap_or_else(|| "（无）".to_string());
                             ui.label(
                                 egui::RichText::new(master_path)
                                     .size(TOKENS.body_small)
                                     .color(TOKENS.on_surface_variant),
                             );
                             ui.horizontal(|ui| {
-                                if panel_tonal_button(ui, "Set master…").clicked() {
+                                if panel_tonal_button(ui, "设置母版…").clicked() {
                                     self.set_master_dialog();
                                 }
                                 ui.add_enabled_ui(self.master.is_some(), |ui| {
-                                    if panel_button(ui, "Clear").clicked() {
+                                    if panel_button(ui, "清除").clicked() {
                                         self.master = None;
                                         self.master_path = None;
                                         self.dirty = true;
-                                        self.status = "Master cleared".to_string();
+                                        self.status = "已清除母版".to_string();
                                     }
                                 });
                             });
@@ -7201,7 +7204,7 @@ impl LabelApp {
                                 ui,
                                 TOKENS.surface_container_high,
                                 Icon::Variables,
-                                "Variables",
+                                "变量",
                                 HeaderSlot::count(self.doc.variables.len()),
                             );
                             let mut changed = false;
@@ -7249,7 +7252,7 @@ impl LabelApp {
                                         Icon::Close,
                                         TOKENS.surface_container_high,
                                         false,
-                                        "Remove this variable",
+                                        "删除此变量",
                                     )
                                     .clicked()
                                     {
@@ -7261,7 +7264,7 @@ impl LabelApp {
                                 self.doc.variables.remove(index);
                                 changed = true;
                             }
-                            if panel_tonal_button(ui, "+ Variable").clicked() {
+                            if panel_tonal_button(ui, "+ 变量").clicked() {
                                 self.doc.variables.push(Variable {
                                     name: "NAME".to_string(),
                                     value: "value".to_string(),
@@ -7271,10 +7274,10 @@ impl LabelApp {
                             if changed {
                                 self.dirty = true;
                             }
-                            ui.label(empty_hint("Use {NAME} in text, barcode or QR values."));
+                            ui.label(empty_hint("在文本、条码或二维码值中使用 {NAME}。"));
                         } else {
                             ui.label(empty_hint(
-                                "Group the selection, align, distribute or reorder it above.",
+                                "请先选择多个对象，再使用上方的组合、对齐、分布或排序。",
                             ));
                         }
                     });
@@ -7292,13 +7295,7 @@ impl LabelApp {
                 let mut canvas_clip = egui::Rect::NOTHING;
                 self.cursor_mm = None;
                 if let Some(err) = self.error.clone() {
-                    empty_state(
-                        ui,
-                        Icon::Error,
-                        "This label could not be rendered",
-                        &err,
-                        None,
-                    );
+                    empty_state(ui, Icon::Error, "无法渲染此标签", &err, None);
                 } else if let Some(texture) = self.texture.clone() {
                     // The rulers are pinned to the canvas edges, so the scroll
                     // viewport starts below and right of the ruler strips.
@@ -8049,19 +8046,16 @@ mod layout_tests {
 
     #[test]
     fn status_kind_classifies_messages() {
-        assert_eq!(status_kind("Ready"), StatusKind::Info);
-        assert_eq!(status_kind("Saved samples/a.json"), StatusKind::Success);
+        assert_eq!(status_kind("就绪"), StatusKind::Info);
+        assert_eq!(status_kind("已保存 samples/a.json"), StatusKind::Success);
+        assert_eq!(status_kind("已恢复 out/autosave.json"), StatusKind::Success);
         assert_eq!(
-            status_kind("Recovered out/autosave.json"),
-            StatusKind::Success
-        );
-        assert_eq!(
-            status_kind("Autosave available: File → Recover autosave"),
+            status_kind("有可用的自动保存：文件 → 恢复自动保存"),
             StatusKind::Warning
         );
-        assert_eq!(status_kind("Object is locked"), StatusKind::Warning);
-        assert_eq!(status_kind("Print failed: offline"), StatusKind::Error);
-        assert_eq!(status_kind("Library unavailable"), StatusKind::Error);
+        assert_eq!(status_kind("对象已锁定"), StatusKind::Warning);
+        assert_eq!(status_kind("打印失败：offline"), StatusKind::Error);
+        assert_eq!(status_kind("标签库不可用"), StatusKind::Error);
     }
 
     #[test]
@@ -8116,15 +8110,15 @@ mod layout_tests {
 
     #[test]
     fn only_finished_jobs_raise_a_snackbar() {
-        assert!(toastable("Saved samples/a.json"));
-        assert!(toastable("Exported C:/labels/a.png"));
-        assert!(toastable("Sent 812 bytes TSPL to Xprinter"));
-        assert!(toastable("Print failed: offline"));
-        assert!(!toastable("Ready"));
-        assert!(!toastable("Aligned 2 object(s)"));
-        assert!(!toastable("Resized"));
-        assert!(!toastable("Element added"));
-        assert!(!toastable("Autosave available: File → Recover autosave"));
+        assert!(toastable("已保存 samples/a.json"));
+        assert!(toastable("已导出 C:/labels/a.png"));
+        assert!(toastable("已发送 812 字节 TSPL 到 Xprinter"));
+        assert!(toastable("打印失败：offline"));
+        assert!(!toastable("就绪"));
+        assert!(!toastable("已对齐 2 个对象"));
+        assert!(!toastable("已调整大小"));
+        assert!(!toastable("已添加元素"));
+        assert!(!toastable("有可用的自动保存：文件 → 恢复自动保存"));
     }
 
     #[test]
