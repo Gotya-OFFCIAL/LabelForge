@@ -3,6 +3,8 @@
 //! The canvas is rendered by `label-render`, not by the UI toolkit, so what the
 //! user sees and what the printer receives come from the same scene.
 
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 use calamine::Reader;
 use eframe::egui;
 use glass::{CanvasData, FrostCache, GlassMode, GlassPrefs};
