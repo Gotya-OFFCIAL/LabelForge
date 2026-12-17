@@ -1,0 +1,54 @@
+{
+  "name": "表达式与计数器测试",
+  "page": { "w": 80, "h": 50, "printRotate": "auto", "bg": "#FFFFFF" },
+  "version": 1,
+  "elements": [
+    {
+      "type": "text",
+      "id": "t-date",
+      "x": 4, "y": 3, "w": 72, "h": 8, "rot": 0,
+      "html": "日期 {DATE:yyyy-MM-dd}   时间 {TIME:HH:mm:ss}",
+      "font": "Microsoft YaHei", "size": 10, "color": "#000000",
+      "bold": false, "italic": false, "underline": false,
+      "align": "left", "dir": "auto", "valign": "middle",
+      "lineHeight": 0, "letterSpacing": 0, "pad": [0.5, 0.5, 0.5, 0.5],
+      "wrap": true, "fit": false, "fill": null, "stroke": null, "strokeW": 0, "radius": 0
+    },
+    {
+      "type": "text",
+      "id": "t-counter",
+      "x": 4, "y": 13, "w": 72, "h": 8, "rot": 0,
+      "html": "批次 {COUNTER:100:5}   序列 {SERIAL}   行号 {COUNTER}",
+      "font": "Microsoft YaHei", "size": 10, "color": "#000000",
+      "bold": true, "italic": false, "underline": false,
+      "align": "left", "dir": "auto", "valign": "middle",
+      "lineHeight": 0, "letterSpacing": 0, "pad": [0.5, 0.5, 0.5, 0.5],
+      "wrap": true, "fit": false, "fill": null, "stroke": null, "strokeW": 0, "radius": 0
+    },
+    {
+      "type": "text",
+      "id": "t-transform",
+      "x": 4, "y": 23, "w": 72, "h": 8, "rot": 0,
+      "html": "校验 {CODE|mod10}   名称 {NAME|upper}   左三 {NAME|left:3}",
+      "font": "Microsoft YaHei", "size": 10, "color": "#000000",
+      "bold": false, "italic": false, "underline": false,
+      "align": "left", "dir": "auto", "valign": "middle",
+      "lineHeight": 0, "letterSpacing": 0, "pad": [0.5, 0.5, 0.5, 0.5],
+      "wrap": true, "fit": false, "fill": null, "stroke": null, "strokeW": 0, "radius": 0
+    },
+    {
+      "type": "qr",
+      "id": "q-expiry",
+      "x": 4, "y": 33, "w": 14, "h": 14, "rot": 0,
+      "value": "EXP={DATE+1w:yyyyMMdd};CNT={COUNTER:100:5}",
+      "ecc": "M", "color": "#000000"
+    }
+  ],
+  "variables": [
+    { "name": "CODE", "value": "1234567890123" },
+    { "name": "NAME", "value": "label forge" }
+  ],
+  "kind": "label",
+  "uid": "test-expressions",
+  "saved": "2026-12-11 10:50:00"
+}

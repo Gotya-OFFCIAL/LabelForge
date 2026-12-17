@@ -1,0 +1,15 @@
+[package]
+name = "label-barcode"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Barcode and QR encoding for the label studio"
+
+[dependencies]
+barcoders.workspace = true
+qrcode.workspace = true
+datamatrix = "0.3"
+rxing = { version = "0.9", default-features = false, features = ["pdf417", "aztec", "encoding_rs", "encoders"] }
+thiserror.workspace = true
+barcodes = { version = "0.3.1", features = ["alloc"] }

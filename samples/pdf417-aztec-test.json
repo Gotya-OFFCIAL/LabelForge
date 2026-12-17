@@ -1,0 +1,14 @@
+{
+  "name": "PDF417 Aztec test",
+  "page": { "w": 70, "h": 50, "printRotate": "auto", "bg": "#FFFFFF" },
+  "version": 1,
+  "elements": [
+    { "type": "barcode", "id": "pdf", "x": 3, "y": 3, "w": 40, "h": 18, "rot": 0,
+      "format": "PDF417", "value": "PDF417 TEST 1234567890", "showText": false,
+      "textSize": 8, "font": "Arial", "color": "#000000" },
+    { "type": "barcode", "id": "aztec", "x": 45, "y": 3, "w": 20, "h": 20, "rot": 0,
+      "format": "AZTEC", "value": "AZTEC TEST 1234567890", "showText": false,
+      "textSize": 8, "font": "Arial", "color": "#000000" }
+  ],
+  "variables": [], "kind": "label", "uid": "test-2d", "saved": "2026-12-10 15:48:00"
+}

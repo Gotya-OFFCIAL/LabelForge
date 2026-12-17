@@ -1,0 +1,21 @@
+{
+  "name": "BTW native Code39",
+  "page": { "w": 60, "h": 40, "bg": "#FFFFFF", "printRotate": "auto" },
+  "version": 1,
+  "elements": [
+    {
+      "type": "text", "id": "t", "x": 5, "y": 5, "w": 30, "h": 8,
+      "html": "Code 39", "font": "Arial", "size": 12, "bold": false,
+      "italic": false, "underline": false, "color": "#000000",
+      "align": "left", "dir": "auto", "valign": "top", "lineHeight": 1.2,
+      "letterSpacing": 0, "pad": [0.5, 0.5, 0.5, 0.5], "wrap": false,
+      "fit": false
+    },
+    {
+      "type": "barcode", "id": "b", "x": 5, "y": 20, "w": 40, "h": 10,
+      "format": "CODE39", "value": "CODE39-123", "showText": false
+    }
+  ],
+  "variables": [], "kind": "label", "uid": "btw-native-code39",
+  "saved": "2026-12-13 13:00:00"
+}

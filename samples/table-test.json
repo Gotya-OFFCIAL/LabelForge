@@ -1,0 +1,42 @@
+{
+  "name": "Table object test",
+  "page": { "w": 90, "h": 60, "printRotate": "auto", "bg": "#FFFFFF" },
+  "version": 1,
+  "elements": [
+    {
+      "type": "text", "id": "title", "x": 5, "y": 4, "w": 80, "h": 8, "rot": 0,
+      "html": "订单明细 / Order details", "font": "Microsoft YaHei", "size": 13,
+      "color": "#111827", "bold": true, "italic": false, "underline": false,
+      "align": "left", "dir": "auto", "valign": "middle", "lineHeight": 0,
+      "letterSpacing": 0, "pad": [0.5, 0.5, 0.5, 0.5], "wrap": true, "fit": false,
+      "fill": null, "stroke": null, "strokeW": 0, "radius": 0
+    },
+    {
+      "type": "table", "id": "table", "x": 5, "y": 15, "w": 80, "h": 38, "rot": 0,
+      "columns": [
+        { "title": "Item", "width": 34, "field": "ITEM" },
+        { "title": "Qty", "width": 14, "field": "QTY" },
+        { "title": "Unit Price", "width": 18, "field": "PRICE" },
+        { "title": "Amount", "width": 14, "field": "AMOUNT" }
+      ],
+      "rows": [
+        ["{ITEM}", "{QTY}", "{PRICE}", "{AMOUNT}"],
+        ["KCD-102N", "2", "12.50", "25.00"],
+        ["KCD-101B", "1", "8.00", "8.00"],
+        ["KCD10-202R", "4", "3.25", "13.00"]
+      ],
+      "font": "Microsoft YaHei", "size": 9, "color": "#111827",
+      "header": true, "headerBold": true, "headerFill": "#EEF2F7",
+      "grid": "#8A939E", "rowHeight": 0, "pad": 0.8
+    }
+  ],
+  "variables": [
+    { "name": "ITEM", "value": "产品" },
+    { "name": "QTY", "value": "数量" },
+    { "name": "PRICE", "value": "单价" },
+    { "name": "AMOUNT", "value": "金额" }
+  ],
+  "kind": "label",
+  "uid": "test-table",
+  "saved": "2026-12-12 11:15:00"
+}

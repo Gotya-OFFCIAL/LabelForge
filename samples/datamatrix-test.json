@@ -1,0 +1,11 @@
+{
+  "name": "DataMatrix test",
+  "page": { "w": 40, "h": 30, "printRotate": "auto", "bg": "#FFFFFF" },
+  "version": 1,
+  "elements": [
+    { "type": "barcode", "id": "dm", "x": 4, "y": 4, "w": 22, "h": 22, "rot": 0,
+      "format": "DATAMATRIX", "value": "01034531200000111719112510ABCD1234",
+      "showText": false, "textSize": 8, "font": "Arial", "color": "#000000" }
+  ],
+  "variables": [], "kind": "label", "uid": "test-datamatrix", "saved": "2026-12-10 14:50:00"
+}

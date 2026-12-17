@@ -1,0 +1,10 @@
+[package]
+name = "label-print"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Windows RAW spooler and TCP 9100 transport for label jobs"
+
+[dependencies]
+thiserror.workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "label-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Raster, PDF and TSPL rendering for the label studio"
+
+[dependencies]
+label-core = { path = "../label-core" }
+label-barcode = { path = "../label-barcode" }
+serde_json.workspace = true
+thiserror.workspace = true
+tiny-skia.workspace = true
+cosmic-text.workspace = true
+image.workspace = true
+base64 = "0.22"
+printpdf.workspace = true

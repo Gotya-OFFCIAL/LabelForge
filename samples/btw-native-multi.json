@@ -1,0 +1,22 @@
+{
+  "name": "BTW native multi",
+  "page": { "w": 60, "h": 40, "bg": "#FFFFFF", "printRotate": "auto" },
+  "version": 1,
+  "elements": [
+    {
+      "type": "text", "id": "t1", "x": 4, "y": 4, "w": 24, "h": 8,
+      "html": "First", "font": "Arial", "size": 10, "bold": false,
+      "align": "left", "valign": "top", "wrap": false
+    },
+    {
+      "type": "text", "id": "t2", "x": 4, "y": 14, "w": 24, "h": 8,
+      "html": "Second", "font": "Arial", "size": 10, "bold": false,
+      "align": "left", "valign": "top", "wrap": false
+    },
+    {
+      "type": "barcode", "id": "b1", "x": 4, "y": 26, "w": 40, "h": 10,
+      "format": "CODE128", "value": "MULTI123", "showText": false
+    }
+  ],
+  "variables": [], "kind": "label", "uid": "btw-native-multi", "saved": "2026-12-13 13:00:00"
+}

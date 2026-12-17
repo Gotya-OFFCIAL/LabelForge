@@ -1,0 +1,37 @@
+{
+  "name": "BTW native simple",
+  "page": { "w": 60, "h": 40, "bg": "#FFFFFF", "printRotate": "auto" },
+  "version": 1,
+  "elements": [
+    {
+      "type": "text",
+      "id": "text1",
+      "x": 5,
+      "y": 5,
+      "w": 30,
+      "h": 10,
+      "html": "Native Text",
+      "font": "Arial",
+      "size": 12,
+      "bold": false,
+      "align": "left",
+      "valign": "top",
+      "wrap": false
+    },
+    {
+      "type": "barcode",
+      "id": "barcode1",
+      "x": 5,
+      "y": 20,
+      "w": 40,
+      "h": 10,
+      "format": "CODE128",
+      "value": "NEW123",
+      "showText": false
+    }
+  ],
+  "variables": [],
+  "kind": "label",
+  "uid": "btw-native-simple",
+  "saved": "2026-12-13 12:00:00"
+}

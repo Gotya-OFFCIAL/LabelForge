@@ -1,0 +1,14 @@
+{
+  "name": "GS1 test",
+  "page": { "w": 80, "h": 40, "printRotate": "auto", "bg": "#FFFFFF" },
+  "version": 1,
+  "elements": [
+    { "type": "barcode", "id": "gs1", "x": 3, "y": 3, "w": 40, "h": 18, "rot": 0,
+      "format": "GS1-128", "value": "010123456789012310ABC123", "showText": false,
+      "textSize": 8, "font": "Arial", "color": "#000000" },
+    { "type": "barcode", "id": "gs1dm", "x": 48, "y": 3, "w": 22, "h": 22, "rot": 0,
+      "format": "GS1-DATAMATRIX", "value": "010123456789012310ABC123", "showText": false,
+      "textSize": 8, "font": "Arial", "color": "#000000" }
+  ],
+  "variables": [], "kind": "label", "uid": "test-gs1", "saved": "2026-12-10 15:58:00"
+}

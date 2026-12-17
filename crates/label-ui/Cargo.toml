@@ -1,0 +1,31 @@
+[package]
+name = "label-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Native egui designer for the pure-Rust label studio"
+
+[[bin]]
+name = "label-studio"
+path = "src/main.rs"
+
+[dependencies]
+label-core = { path = "../label-core" }
+label-render = { path = "../label-render" }
+label-btw = { path = "../label-btw" }
+label-print = { path = "../label-print" }
+label-store = { path = "../label-store" }
+eframe = "0.38"
+rfd = { version = "0.17", default-features = false }
+csv = "1"
+calamine = "0.40"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_System_Registry",
+    "Win32_UI_Accessibility",
+    "Win32_UI_WindowsAndMessaging",
+] }

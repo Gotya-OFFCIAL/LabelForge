@@ -1,0 +1,24 @@
+{
+  "name": "BTW native 1 text 2 barcodes",
+  "page": { "w": 100, "h": 50, "bg": "#FFFFFF", "printRotate": "auto" },
+  "version": 1,
+  "elements": [
+    {
+      "type": "text", "id": "t0", "x": 4, "y": 3, "w": 80, "h": 9,
+      "html": "TEXT + 2 BARCODES", "font": "Arial", "size": 12, "bold": true,
+      "align": "left", "valign": "top", "wrap": false
+    },
+    {
+      "type": "barcode", "id": "b0", "x": 4, "y": 16, "w": 70, "h": 15,
+      "format": "CODE128", "value": "LF-1T2B-CODE128", "showText": true
+    },
+    {
+      "type": "barcode", "id": "b1", "x": 78, "y": 16, "w": 18, "h": 18,
+      "format": "DATAMATRIX", "value": "LF-1T2B-DM", "showText": false
+    }
+  ],
+  "variables": [],
+  "kind": "label",
+  "uid": "btw-native-1t2b",
+  "saved": "2026-12-17 13:30:00"
+}

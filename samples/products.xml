@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product MODEL="KCD-102N" SN="XML-001" LOT="A2601"/>
+  <product MODEL="KCD-101B" SN="XML-002" LOT="A2602"/>
+  <product MODEL="KCD10-202R" SN="XML-003" LOT="A2603"/>
+</products>

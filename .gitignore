@@ -1,0 +1,7 @@
+/target/
+/out/
+*.pdf
+*.png
+*.tspl
+.omp-resume-note.txt
+crates/label-ui/out/

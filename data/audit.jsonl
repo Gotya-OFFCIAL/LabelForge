@@ -1,0 +1,16 @@
+{"timestamp":1797041445,"remote":"127.0.0.1","template":"data\\library\\表达式与计数器测试.lbl","format":"png","dpi":203.0,"row":0,"status":200,"bytes":47284,"error":""}
+{"timestamp":1797041445,"remote":"127.0.0.1","template":"","format":"","dpi":0.0,"row":0,"status":400,"bytes":0,"error":"template \"missing-label\" not found"}
+{"timestamp":1797041468,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"png","dpi":203.0,"row":0,"status":200,"bytes":64239,"error":""}
+{"timestamp":1797041487,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"epl","dpi":203.0,"row":0,"status":200,"bytes":81090,"error":""}
+{"timestamp":1797041488,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"cpcl","dpi":203.0,"row":0,"status":200,"bytes":162150,"error":""}
+{"timestamp":1797042956,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"epl","dpi":203.0,"row":0,"status":200,"bytes":81090,"error":""}
+{"timestamp":1797053388,"remote":"127.0.0.1","template":"","format":"","dpi":0.0,"row":0,"status":400,"bytes":0,"error":"template \"旋转与变量测试\" not found"}
+{"timestamp":1797053389,"remote":"127.0.0.1","template":"","format":"","dpi":0.0,"row":0,"status":400,"bytes":0,"error":"template \"旋转与变量测试\" not found"}
+{"timestamp":1797053394,"remote":"127.0.0.1","template":"","format":"","dpi":0.0,"row":0,"status":400,"bytes":0,"error":"template \"旋转与变量测试\" not found"}
+{"timestamp":1797053402,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"png","dpi":203.0,"row":0,"status":200,"bytes":64239,"error":""}
+{"timestamp":1797053403,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"png","dpi":203.0,"row":0,"status":200,"bytes":64239,"error":""}
+{"timestamp":1797053973,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"png","dpi":203.0,"row":0,"status":200,"bytes":64239,"error":""}
+{"timestamp":1797054833,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"png","dpi":203.0,"row":0,"status":200,"bytes":64239,"error":""}
+{"timestamp":1797054857,"remote":"127.0.0.1","template":"data\\library\\KCD-102N 产品标签.lbl","format":"png","dpi":203.0,"row":0,"status":200,"bytes":64239,"error":""}
+{"timestamp":1797126020,"remote":"127.0.0.1","template":"samples/product-label.json","format":"dpl","dpi":203.0,"row":0,"status":200,"bytes":648444,"error":""}
+{"timestamp":1797126021,"remote":"127.0.0.1","template":"samples/product-label.json","format":"ipl","dpi":203.0,"row":0,"status":200,"bytes":12712,"error":""}

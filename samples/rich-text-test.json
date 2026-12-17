@@ -1,0 +1,19 @@
+{
+  "name": "Rich text test",
+  "page": { "w": 80, "h": 30, "bg": "#FFFFFF" },
+  "kind": "label",
+  "version": 1,
+  "elements": [
+    {
+      "type": "text", "id": "rich1", "x": 4, "y": 4, "w": 72, "h": 10,
+      "html": "<b>Bold</b> normal <i>Italic</i> <u>Underline</u> <b><i>BoldItalic</i></b>",
+      "font": "Arial", "size": 11, "color": "#111827", "align": "left", "valign": "top"
+    },
+    {
+      "type": "text", "id": "rich2", "x": 4, "y": 16, "w": 72, "h": 10,
+      "html": "<b>订单</b> 明细 <i>Order</i> details",
+      "font": "Microsoft YaHei", "size": 11, "color": "#1F2937", "align": "left", "valign": "top"
+    }
+  ],
+  "variables": []
+}

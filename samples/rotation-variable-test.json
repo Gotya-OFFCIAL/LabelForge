@@ -1,0 +1,40 @@
+{
+  "name": "旋转与变量测试",
+  "page": { "w": 60, "h": 40, "printRotate": "auto", "bg": "#FFFFFF" },
+  "version": 1,
+  "elements": [
+    {
+      "type": "text",
+      "id": "t1",
+      "x": 4, "y": 4, "w": 34, "h": 10, "rot": 0,
+      "html": "型号：{MODEL}",
+      "font": "Microsoft YaHei", "size": 12, "color": "#000000",
+      "bold": false, "italic": false, "underline": false,
+      "align": "left", "dir": "auto", "valign": "middle",
+      "lineHeight": 0, "letterSpacing": 0, "pad": [0.5, 0.5, 0.5, 0.5],
+      "wrap": true, "fit": false, "fill": null, "stroke": null, "strokeW": 0, "radius": 0
+    },
+    {
+      "type": "text",
+      "id": "t2",
+      "x": 4, "y": 24, "w": 30, "h": 8, "rot": 12,
+      "html": "旋转文本 12°",
+      "font": "Microsoft YaHei", "size": 11, "color": "#000000",
+      "bold": true, "italic": false, "underline": false,
+      "align": "center", "dir": "auto", "valign": "middle",
+      "lineHeight": 0, "letterSpacing": 0, "pad": [0.5, 0.5, 0.5, 0.5],
+      "wrap": true, "fit": false, "fill": null, "stroke": null, "strokeW": 0, "radius": 0
+    },
+    {
+      "type": "barcode",
+      "id": "b1",
+      "x": 36, "y": 4, "w": 20, "h": 12, "rot": 90,
+      "format": "CODE128", "value": "{MODEL}-001",
+      "showText": false, "textSize": 8, "font": "Arial", "color": "#000000"
+    }
+  ],
+  "variables": [{ "name": "MODEL", "value": "KCD-102N" }],
+  "kind": "label",
+  "uid": "test-rotation-variable",
+  "saved": "2026-12-10 14:45:00"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Serial test",
+  "page": { "w": 60, "h": 30, "printRotate": "auto", "bg": "#FFFFFF" },
+  "version": 1,
+  "elements": [
+    { "type": "text", "id": "t", "x": 3, "y": 3, "w": 54, "h": 10, "rot": 0,
+      "html": "型号：{MODEL}  序号：{SERIAL}", "font": "Microsoft YaHei", "size": 10,
+      "color": "#000000", "bold": false, "italic": false, "underline": false,
+      "align": "left", "dir": "auto", "valign": "middle", "lineHeight": 0,
+      "letterSpacing": 0, "pad": [0.5,0.5,0.5,0.5], "wrap": true, "fit": false,
+      "fill": null, "stroke": null, "strokeW": 0, "radius": 0 }
+  ],
+  "variables": [], "kind": "label", "uid": "test-serial", "saved": "2026-12-10 15:35:00"
+}

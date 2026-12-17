@@ -1,0 +1,201 @@
+"slug":"/foundations/layout/bidirectionality-rtl"	"slug":"/foundations/glossary"
+"slug":"/styles/color/advanced/"	"slug":"/develop/android/mdc-android"
+"slug":"2023-google-fonts-redesign"	"slug":"material-design-wordpress-plugin"
+"slug":"24-hour-clock-design-research"	"slug":"material-design-youtube-channel"
+"slug":"5-steps-large-screen-apps"	"slug":"google-fonts-material-icons"
+"slug":"android-dark-theme-tutorial"	"slug":"readex-pro-legibility-arabic-type-design"
+"slug":"android-material-motion"	"slug":"tone-based-surface-color-m3"
+"slug":"android-material-theme-color"	"slug":"material-3-figma-design-kit"
+"slug":"android-stable-release-1-10-0"	"slug":"digital-wellbeing-ux-principles"
+"slug":"android-stable-release-1-2"	"slug":"mda-2021-winners"
+"slug":"android-stable-release-1-4"	"slug":"digital-wellbeing-face-retouching"
+"slug":"android-stable-release-1-7-0"	"slug":"android-stable-release-1-3-0"
+"slug":"announcing-material-you"	"slug":"m3-a11y"
+"slug":"asset-people-3"	"slug":"asset-people-1"
+"slug":"atkinson-hyperlegible-design"	"slug":"derek-brahney-interview"
+"slug":"blog"	"slug":"components/carousel"
+"slug":"blog"	"slug":"get-started"
+"slug":"color-fonts-are-here"	"slug":"device-metrics"
+"slug":"components"	"slug":"develop/android/mdc-android"
+"slug":"components/all-buttons"	"slug":"components/sliders"
+"slug":"components/app-bars"	"slug":"components/chips"
+"slug":"components/badges"	"slug":"components/snackbar"
+"slug":"components/bottom-sheets"	"slug":"components/cards"
+"slug":"components/date-pickers"	"slug":"components/lists"
+"slug":"components/divider"	"slug":"components/navigation-bar"
+"slug":"components/fab-menu"	"slug":"components/dialogs"
+"slug":"components/floating-action-button"	"slug":"components/progress-indicators"
+"slug":"components/loading-indicator"	"slug":"styles/color/advanced"
+"slug":"components/menus"	"slug":"components/button-groups"
+"slug":"components/navigation-drawer"	"slug":"components/extended-fab"
+"slug":"components/navigation-rail"	"slug":"components/side-sheets"
+"slug":"components/search"	"slug":"components/icon-buttons"
+"slug":"components/split-button"	"slug":"components/radio-button"
+"slug":"components/switch"	"slug":"components/scroll-fields"
+"slug":"components/tabs"	"slug":"components/segmented-buttons"
+"slug":"components/text-fields"	"slug":"components/time-pickers"
+"slug":"components/toolbars"	"slug":"components/buttons"
+"slug":"components/tooltips"	"slug":"components/checkbox"
+"slug":"dark-theme-design-tutorial-video"	"slug":"dynamic-color-harmony"
+"slug":"design-material-theme-shape"	"slug":"migrating-material-3"
+"slug":"design-material-theme-type"	"slug":"material-io-redesign"
+"slug":"designer-toolbox-figma-android-studio-relay"	"slug":"android-material-theme-shape"
+"slug":"develop"	"slug":"develop/web"
+"slug":"develop/flutter"	"slug":"search.html"
+"slug":"digital-wellbeing-design-systems"	"slug":"fonts-are-software-video"
+"slug":"finding-ethical-design"	"slug":"reduce-reflow-with-web-fonts"
+"slug":"foundations/adaptive-design"	"slug":"foundations/customization"
+"slug":"foundations/content-design/notifications"	"slug":"foundations/content-design/alt-text"
+"slug":"foundations/content-design/overview"	"slug":"foundations/interaction/selection"
+"slug":"foundations/design-tokens"	"slug":"foundations/interaction/gestures"
+"slug":"foundations/desktop"	"slug":"foundations/watches"
+"slug":"foundations/glossary"	"slug":"foundations/writing"
+"slug":"foundations/interaction/inputs"	"slug":"styles/motion/easing-and-duration"
+"slug":"foundations/layout/applying-layout"	"slug":"styles/color/roles"
+"slug":"foundations/layout/breakpoints"	"slug":"foundations/layout/bidirectionality-rtl"
+"slug":"foundations/layout/canonical-examples/overview"	"slug":"foundations/layout/grids-spacing"
+"slug":"foundations/layout/layout-overview"	"slug":"foundations/layout/scaffold"
+"slug":"foundations/overview"	"slug":"foundations/interaction/states"
+"slug":"foundations/usability"	"slug":"foundations/layout/canonical-layouts"
+"slug":"foundations/xr/design"	"slug":"foundations/xr/components"
+"slug":"google-design-tutorial-video"	"slug":"year-in-the-life-material-design-advocate"
+"slug":"google-fonts-dark-theme"	"slug":"material-design-wordpress-plugin-030"
+"slug":"google-fonts-knowledge"	"slug":"material-theme-builder-2-color-match"
+"slug":"google-io-2024"	"slug":"localization-principles-techniques"
+"slug":"google-material-custom-theme"	"slug":"material-design-blog-welcome"
+"slug":"how-to-gemini-app-compose-material-design-3"	"slug":"data-visualization-accessibility"
+"slug":"how-to-make-text-more-accessible"	"slug":"material-google-io23"
+"slug":"inclusive-imagery-at-google"	"slug":"relay-in-alpha"
+"slug":"interview-oddfellows-m3-art-style"	"slug":"accessibility-awareness-day-2022"
+"slug":"jamie-chung-photography-interview"	"slug":"material-icons-sehee-lee-interview"
+"slug":"jetpack-compose-beta"	"slug":"material-ads-2022"
+"slug":"jetpack-compose-catalog"	"slug":"noto-announcement"
+"slug":"material-3-carousel-research-design"	"slug":"whats-new-design-kit"
+"slug":"material-3-compose-1-1"	"slug":"material-3-compose-stable"
+"slug":"material-3-compose-1-3"	"slug":"design-material-theme-color"
+"slug":"material-density-web"	"slug":"android-stable-release-1-5"
+"slug":"material-design-2022-roundup"	"slug":"material-design-for-large-screens"
+"slug":"material-design-xr-dev-preview"	"slug":"introducing-symbols"
+"slug":"material-google-io21"	"slug":"get-google-fonts-update"
+"slug":"material-partner-studies"	"slug":"android-stable-release-1-12-0"
+"slug":"material-theme-builder"	"slug":"android-material-theme-type"
+"slug":"material-you-large-screens"	"slug":"asset-people-2"
+"slug":"mda-2020-winners"	"slug":"designing-text-visual-acuity-research"
+"slug":"motion-research-container-transform"	"slug":"material-3-slot-components-figma"
+"slug":"readability-consortium"	"slug":"google-fonts-pairing-figma"
+"slug":"readability-research"	"slug":"relay-ravn-case-study"
+"slug":"research-state-of-design-systems-2020"	"slug":"science-of-color-design"
+"slug":"roboto-flex"	"slug":"android-stable-release-1-9-0"
+"slug":"roboto-serif"	"slug":"material-design-awards-2021"
+"slug":"search.html"	"slug":"get-started"
+"slug":"shantell-martin-variable-font"	"slug":"material-3-compose-1-2"
+"slug":"sil-typefaces"	"slug":"android-stable-release-1-8-0"
+"slug":"start-building-with-material-you"	"slug":"migrate-android-material-components"
+"slug":"styles"	"slug":"develop/android/jetpack-compose"
+"slug":"styles/color/choosing-a-scheme"	"slug":"foundations/content-design/style-guide"
+"slug":"styles/color/resources"	"slug":"styles/typography"
+"slug":"styles/color/static"	"slug":"styles/color/dynamic"
+"slug":"styles/elevation"	"slug":"styles/icons"
+"slug":"styles/motion/overview"	"slug":"foundations/building-for-all"
+"slug":"styles/motion/transitions"	"slug":"styles/color/system"
+"slug":"styles/shape"	"slug":"foundations/designing"
+"slug":"styles/spacing"	"slug":"foundations/content-design/global-writing"
+"slug":"ten-steps-ios-android-design"	"slug":"material-google-io22"
+"slug":"testing-material-3"	"slug":"designtocode"
+"slug":"why-we-recommend-material-design-components-android"	"slug":"android-stable-release-1-6-1"
+m3/pages/advanced -> styles/color/advanced
+m3/pages/all-buttons -> components/all-buttons
+m3/pages/alt-text -> foundations/content-design/alt-text
+m3/pages/app-bars -> components/app-bars
+m3/pages/badges -> components/badges
+m3/pages/bidirectionality-rtl -> foundations/layout/bidirectionality-rtl
+m3/pages/blogs -> blog
+m3/pages/bottom-sheets -> components/bottom-sheets
+m3/pages/breakpoints -> foundations/layout/breakpoints
+m3/pages/building-for-all -> foundations/building-for-all
+m3/pages/building-with-m3-expressive -> building-with-m3-expressive
+m3/pages/button-groups -> components/button-groups
+m3/pages/canonical-examples -> foundations/layout/canonical-examples
+m3/pages/cards -> components/cards
+m3/pages/carousel -> components/carousel
+m3/pages/checkbox -> components/checkbox
+m3/pages/chips -> components/chips
+m3/pages/choosing-a-scheme -> styles/color/choosing-a-scheme
+m3/pages/color -> styles/color/system
+m3/pages/color-resources -> styles/color/resources
+m3/pages/color-roles -> styles/color/roles
+m3/pages/common-buttons -> components/buttons
+m3/pages/components -> components
+m3/pages/compose-material-3-is-stable -> compose-material-3-is-stable
+m3/pages/content-overview -> foundations/content-design/overview
+m3/pages/customization -> foundations/customization
+m3/pages/date-pickers -> components/date-pickers
+m3/pages/design-tokens -> foundations/design-tokens
+m3/pages/designing -> foundations/designing
+m3/pages/desktop -> foundations/desktop
+m3/pages/develop -> develop
+m3/pages/dialogs -> components/dialogs
+m3/pages/divider -> components/divider
+m3/pages/dynamic -> styles/color/dynamic
+m3/pages/elevation -> styles/elevation
+m3/pages/enhance-your-component-designs-with-parametric-prototyping -> enhance-your-component-designs-with-parametric-prototyping
+m3/pages/extended-fab -> components/extended-fab
+m3/pages/fab -> components/floating-action-button
+m3/pages/fab-menu -> components/fab-menu
+m3/pages/flutter -> develop/flutter
+m3/pages/foundations -> foundations
+m3/pages/gestures -> foundations/interaction/gestures
+m3/pages/global-writing -> foundations/content-design/global-writing
+m3/pages/grids-spacing -> foundations/layout/grids-spacing
+m3/pages/icon-buttons -> components/icon-buttons
+m3/pages/icons -> styles/icons
+m3/pages/inputs -> foundations/interaction/inputs
+m3/pages/jetpack-compose -> develop/android/jetpack-compose
+m3/pages/layout-overview -> foundations/layout/layout-overview
+m3/pages/lists -> components/lists
+m3/pages/loading-indicator -> components/loading-indicator
+m3/pages/m3-expressive-motion-theming -> m3-expressive-motion-theming
+m3/pages/material-a-z -> foundations/glossary
+m3/pages/material-design -> foundations
+m3/pages/material-is-compose-first -> material-is-compose-first
+m3/pages/mdc-android -> develop/android/mdc-android
+m3/pages/menus -> components/menus
+m3/pages/motion-easing-and-duration -> styles/motion/easing-and-duration
+m3/pages/motion-overview -> styles/motion/overview
+m3/pages/motion-transitions -> styles/motion/transitions
+m3/pages/navigation-bar -> components/navigation-bar
+m3/pages/navigation-drawer -> components/navigation-drawer
+m3/pages/navigation-rail -> components/navigation-rail
+m3/pages/notifications -> foundations/content-design/notifications
+m3/pages/overview -> foundations/overview
+m3/pages/progress-indicators -> components/progress-indicators
+m3/pages/radio-button -> components/radio-button
+m3/pages/scaffold -> foundations/layout/scaffold
+m3/pages/scroll-fields -> components/scroll-fields
+m3/pages/search -> components/search
+m3/pages/segmented-buttons -> components/segmented-buttons
+m3/pages/selection -> foundations/interaction/selection
+m3/pages/shape -> styles/shape
+m3/pages/side-sheets -> components/side-sheets
+m3/pages/sliders -> components/sliders
+m3/pages/snackbar -> components/snackbar
+m3/pages/spacing -> styles/spacing
+m3/pages/split-button -> components/split-button
+m3/pages/states -> foundations/interaction/states
+m3/pages/static -> styles/color/static
+m3/pages/style-guide -> foundations/content-design/style-guide
+m3/pages/styles -> styles
+m3/pages/switch -> components/switch
+m3/pages/tabs -> components/tabs
+m3/pages/text-fields -> components/text-fields
+m3/pages/time-pickers -> components/time-pickers
+m3/pages/toolbars -> components/toolbars
+m3/pages/tooltips -> components/tooltips
+m3/pages/typography -> styles/typography
+m3/pages/usability -> foundations/usability
+m3/pages/watches -> foundations/watches
+m3/pages/web -> develop/web
+m3/pages/whats-new-at-io2026 -> whats-new-at-io26
+m3/pages/writing-and-text -> foundations/writing
+m3/pages/xr-components -> foundations/xr/components
+m3/pages/xr-design -> foundations/xr/design
